@@ -1,0 +1,12 @@
+#!/bin/sh
+# Runs the codeguard CLI that the hooks call.
+# TODO: set CODEGUARD_SOURCE to the CLI's install source, and CODEGUARD_REF to its release.
+# The source is not decided yet, so this script stops until it is.
+set -eu
+source="${CODEGUARD_SOURCE:-}"
+ref="${CODEGUARD_REF:-}"
+if [ -z "$source" ] || [ -z "$ref" ]; then
+  echo "codeguard: CODEGUARD_SOURCE and CODEGUARD_REF are not set." >&2
+  exit 2
+fi
+exec uvx --quiet --from "git+$source@$ref" codeguard "$@"

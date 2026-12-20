@@ -1,0 +1,9 @@
+{
+  "name": "codeguard",
+  "description": "Makes coding agents follow your project's coding conventions.",
+  "skills": "./skills/",
+  "hooks": "./hooks/codex.json",
+  "interface": {
+    "displayName": "codeguard"
+  }
+}
