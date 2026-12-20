@@ -4,7 +4,7 @@
 # ///
 """Review the agent's changes when it stops, for Claude Code and Codex alike.
 
-Usage: uv run --script stop.py <host>
+Usage: uv run --script stop.py
 
 Runs `bin/codeguard`, which runs the codeguard CLI.
 `CODEGUARD=<path>` runs another build instead, such as a checkout's `.venv/bin/codeguard`.
@@ -36,10 +36,14 @@ def _lines(lines: dict[str, object]) -> str:
     return str(start) if start == end else f"{start}-{end}"
 
 
+def host() -> str:
+    """Codex sets `PLUGIN_ROOT` for plugin hooks, and also `CLAUDE_PLUGIN_ROOT`; Claude Code sets only the latter."""
+    return "codex" if "PLUGIN_ROOT" in os.environ else "claude-code"
+
+
 def main() -> None:
-    host = sys.argv[1]
     sys.stdin.read()
-    sys.stdout.write(f"{json.dumps(response(host))}\n")
+    sys.stdout.write(f"{json.dumps(response(host()))}\n")
 
 
 def response(host: str) -> dict[str, str]:
