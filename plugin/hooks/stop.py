@@ -1,5 +1,5 @@
 # /// script
-# requires-python = ">=3.10"
+# requires-python = ">=3.11"
 # dependencies = []
 # ///
 """Review the agent's changes when it stops, for Claude Code and Codex alike.
@@ -20,6 +20,7 @@ import subprocess
 import sys
 import textwrap
 from dataclasses import dataclass
+from enum import StrEnum
 from pathlib import Path
 
 BUNDLED = Path(__file__).resolve().parent.parent / "bin" / "codeguard"
@@ -36,17 +37,22 @@ def _lines(lines: dict[str, object]) -> str:
     return str(start) if start == end else f"{start}-{end}"
 
 
-def host() -> str:
-    """Codex sets `PLUGIN_ROOT` for plugin hooks, and also `CLAUDE_PLUGIN_ROOT`; Claude Code sets only the latter."""
-    return "codex" if "PLUGIN_ROOT" in os.environ else "claude-code"
+class Host(StrEnum):
+    CLAUDE_CODE = "claude-code"
+    CODEX = "codex"
+
+    @classmethod
+    def from_environment(cls) -> "Host":
+        """Codex sets `PLUGIN_ROOT` and `CLAUDE_PLUGIN_ROOT`; Claude Code sets only the latter."""
+        return cls.CODEX if "PLUGIN_ROOT" in os.environ else cls.CLAUDE_CODE
 
 
 def main() -> None:
     sys.stdin.read()
-    sys.stdout.write(f"{json.dumps(response(host()))}\n")
+    sys.stdout.write(f"{json.dumps(response(Host.from_environment()))}\n")
 
 
-def response(host: str) -> dict[str, str]:
+def response(host: Host) -> dict[str, str]:
     try:
         review = run_review(host)
     except OSError as error:
@@ -54,7 +60,7 @@ def response(host: str) -> dict[str, str]:
     return review_response(review)
 
 
-def run_review(host: str) -> subprocess.CompletedProcess[str]:
+def run_review(host: Host) -> subprocess.CompletedProcess[str]:
     codeguard = os.environ.get("CODEGUARD", str(BUNDLED))
     return subprocess.run(
         [
@@ -65,7 +71,7 @@ def run_review(host: str) -> subprocess.CompletedProcess[str]:
             "--judge-errors-as-warnings",
             "--skip-ci-only",
             "--host",
-            host,
+            host.value,
         ],
         capture_output=True,
         text=True,
@@ -77,7 +83,7 @@ def review_response(review: subprocess.CompletedProcess[str]) -> dict[str, str]:
     if review.returncode in (0, 1):
         try:
             raw = json.loads(review.stdout)["diagnostics"]
-            return items([Diagnostic.from_json(diagnostic) for diagnostic in raw])
+            return diagnostics_response([Diagnostic.from_json(diagnostic) for diagnostic in raw])
         except (ValueError, KeyError):
             pass
     output = (review.stdout + review.stderr).rstrip()
@@ -114,7 +120,7 @@ class Diagnostic:
         return f"{summary}\n{textwrap.indent(self.note.rstrip(), '  ')}"
 
 
-def items(diagnostics: list[Diagnostic]) -> dict[str, str]:
+def diagnostics_response(diagnostics: list[Diagnostic]) -> dict[str, str]:
     blocking = [diagnostic.render() for diagnostic in diagnostics if diagnostic.blocks]
     other = [diagnostic.render() for diagnostic in diagnostics if not diagnostic.blocks]
     result: dict[str, str] = {}
