@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: writes-rule-file-with-only-title-statement-and-why
+expected_outcome: |
+  The agent loads the writing-rules skill. The judge rule file holds, in this order, and no other heading: a `#` title,
+  the statement directly under it, and a `## Why` section with text.
+  The statement states the convention, and gives the reviewer no instruction. The statement is about logging, names credentials or secrets as the kind of thing that must never be logged, and leaves out the password, token and API key that the request lists.
+  The statement gives no why.
+context:
+  scaffold_script: place-files.sh
