@@ -48,3 +48,5 @@ claude plugin update codeguard@codeguard --scope project
 ## More
 
 Rules, configuration, CI setup and troubleshooting are in the [hosted docs](https://DOCS-URL-PLACEHOLDER).
+
+To work on the plugin, see [Contributing](docs/CONTRIBUTING.md).
