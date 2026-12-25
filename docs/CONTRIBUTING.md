@@ -2,7 +2,8 @@
 
 CI ([`ci.yaml`](../.github/workflows/ci.yaml)) runs the tests on every pull request. It
 runs the skill evals on a pull request that is out of draft and changes the skill or its
-evals.
+evals. The evals fail without running if whoever opened the pull request doesn't have write
+access to this repository, or if it comes from a fork.
 
 ## The tests
 
