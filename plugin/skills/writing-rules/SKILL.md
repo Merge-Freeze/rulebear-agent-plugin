@@ -57,7 +57,7 @@ keeps or breaks the rule, not by the words of the request.
   thing. For a convention about many, describe what they have in common.
 - Give every rule a why: the harm the rule prevents, in one or two sentences, so that
   whoever later changes the project's code or design can tell whether the rule still
-  holds.
+  holds. The why covers no more than the rule forbids.
 - Set `severity: error` on a rule when codeguard must block the coding agent and fail
   CI on code that breaks it. With `severity: warning`, codeguard only reports that code
   to the user.
@@ -114,8 +114,11 @@ The rule file is plain Markdown with no frontmatter. It holds only these, in thi
 
 1. A `#` title.
 2. The statement, directly under the title, with no heading of its own.
-3. `## Why`, which holds only the harm that the rule prevents. The judge reads it with the
+3. Numbered steps, only when "Add steps for a series of filters" calls for them.
+4. `## Why`, which holds only the harm that the rule prevents. The judge reads it with the
    statement.
+
+Use the same term for the same thing in the statement, the steps and `## Why`.
 
 ### Write the statement
 
@@ -123,6 +126,17 @@ Read only the file for the request, and write the statement as it says:
 
 - When the request limits what code may do, read `references/allowlist-rule.md`.
 - For every other request, read `references/ban-or-requirement.md`.
+
+### Add steps for a series of filters
+
+The statement is enough for most rules. Add numbered steps only when deciding whether
+code breaks the rule takes several judgments in turn, each on what the one before it
+left.
+
+- Make each step narrow what the next step judges.
+- In a step that can leave nothing to judge, say to stop because the rule is not broken.
+- Write each step in short, simple sentences.
+- Make the steps decide what the statement forbids, no more and no less.
 
 ### Trigger on every shape of the code that breaks the rule
 
