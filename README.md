@@ -36,6 +36,7 @@ Then trust the plugin's hooks in `/hooks`. Codex skips a plugin's hooks until yo
 
 - Let the agent work. When it stops, the hook reviews its changes. Errors go back to the agent as required fixes, and warnings show to you.
 - To add or change a rule, ask the agent for it. The `writing-rules` skill handles the request.
+  [Checking your rules](docs/checking-your-rules.md) shows how to find mistakes in a rule.
 - To run the CLI yourself, set `CODEGUARD=<path>` to its binary before starting the agent.
 
 ## Update
