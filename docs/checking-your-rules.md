@@ -116,10 +116,9 @@ cases:
 ```
 
 `rulebear eval --rule no-prices-in-code` asks the judge about each of that rule's examples,
-and fails when an answer isn't the one
-you expect. It also fails a judge rule that has no `invalid` example.
+and fails when an answer isn't the one you expect. It also fails a judge rule that has no
+`invalid` example.
 
-It calls a model, so it uses your subscription or costs money, and
-the answer can differ between runs. Once an eval passes, run it again with
-`--repeat 2` to see that it keeps passing. An example that flips usually means the rule's wording is
-unclear.
+It calls a model, so it uses your subscription or costs money, and the answer can differ
+between runs. Once an eval passes, run it again with `--repeat 2` to see that it keeps
+passing. An example that flips usually means the rule's wording is unclear.
