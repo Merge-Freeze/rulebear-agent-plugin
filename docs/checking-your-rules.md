@@ -24,7 +24,7 @@ files give the same result every time, so run it after every edit.
 ## Config validation
 
 Each rule has a settings file in `.codeguard/rule-settings/`. It says which rule it's for,
-which files the rule reviews, and more.
+and which files the rule reviews.
 
 Say you want a rule to warn instead of block, but you mistype `severity`:
 
@@ -70,6 +70,9 @@ After you add an `invalid` example, run `rulebear test --update-all` once. It sa
 snapshot of what the rule matched. Look at the snapshot to see that it matched the right
 code.
 
+A trigger pattern you write yourself is tested the same way. There, `invalid` means code the
+[trigger](#trigger-checks) should match.
+
 ## Trigger checks
 
 A **trigger** says which kind of change is worth asking the judge about. With
@@ -88,11 +91,8 @@ If the rule's settings say `triggers: [string-literal]`, `rulebear test` fails, 
 this change has a number and no text in quotes. It also fails if an example's file is
 outside the rule's `paths`.
 
-This goes for `valid` examples too: each one needs to set off a trigger, or the judge would
-never be asked about it.
-
-If you write your own trigger pattern, give it `valid` and `invalid` examples, as for a
-pattern rule. Here `invalid` means code the trigger should match.
+Every example, `valid` ones too, needs to set off a trigger, or the judge would never be
+asked about it.
 
 ## Evals
 
@@ -115,10 +115,11 @@ cases:
       outcome: valid
 ```
 
-`rulebear eval` asks the judge about each example, and fails when an answer isn't the one
+`rulebear eval --rule no-prices-in-code` asks the judge about each of that rule's examples,
+and fails when an answer isn't the one
 you expect. It also fails a judge rule that has no `invalid` example.
 
-Unlike `rulebear test`, it calls a model, so it uses your subscription or costs money, and
-the answer can differ between runs. Once an eval passes, run `rulebear eval --repeat 2` to
-see that it keeps passing. An example that flips usually means the rule's wording is
+It calls a model, so it uses your subscription or costs money, and
+the answer can differ between runs. Once an eval passes, run it again with
+`--repeat 2` to see that it keeps passing. An example that flips usually means the rule's wording is
 unclear.
