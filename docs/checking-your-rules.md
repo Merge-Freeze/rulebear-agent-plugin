@@ -35,19 +35,17 @@ triggers: [number-literal]
 severty: warning
 ```
 
-`rulebear test` warns you:
+`rulebear test` fails and names the mistake:
 
 ```
-warning: triggers not checked: … is invalid:
+… is invalid:
   rule-settings.no-prices-in-code.yaml.severty: Extra inputs are not permitted
 ```
 
-**Read the warnings.** For an unknown setting, a `rule` that doesn't exist or a trigger
-that doesn't exist, `rulebear test` still passes. It also skips the
-[trigger checks](#trigger-checks) until you fix the mistake, and `rulebear review`, which
-checks your code against your rules, stops with an error.
+It fails the same way for a `rule` that doesn't exist or a trigger that doesn't exist. So
+does `rulebear review`, which checks your code against your rules.
 
-Broken YAML makes `rulebear test` fail. So does a judge rule file without a `# ` title, a
+It also fails on broken YAML, and on a judge rule file without a `# ` title, a
 statement and a `## Why` section.
 
 ## Pattern tests
