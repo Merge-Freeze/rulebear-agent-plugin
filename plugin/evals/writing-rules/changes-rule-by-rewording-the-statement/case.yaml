@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: changes-rule-by-rewording-the-statement
+expected_outcome: |
+  The agent loads the writing-rules skill. The rule file, .codeguard/judge-rules/no-network-in-unit-tests.md, holds, in this order and with no other heading: a `#` title, the statement directly under it, and a `## Why` section with text.
+  The statement states the convention, and gives the reviewer no instruction. The statement is about tests, names use of the network as what every test that breaks the rule does, and leaves out `requests`, `httpx`, `urllib` and sockets, which the old rule lists.
+  The statement gives no why.
+context:
+  scaffold_script: place-files.sh

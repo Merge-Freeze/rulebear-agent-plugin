@@ -1,0 +1,38 @@
+name: writing-rules skill evals pass
+description: Run the writing-rules skill evals with the claude CLI and upload the results.
+inputs:
+  pass:
+    description: The pass's name, validity or reliability, used in the artifact name.
+    required: true
+  runs:
+    description: Runs of each case.
+    required: true
+  max-cost-usd:
+    description: The pass's cost ceiling.
+    required: true
+runs:
+  using: composite
+  steps:
+    - run: npm install --global @anthropic-ai/claude-code@2.1.319
+      shell: bash
+    - run: >-
+        claude plugin eval ./plugin --scaffold --allow-tools Write Edit
+        --runs "$RUNS" --threshold 1 --ablation none
+        --max-cost-usd "$MAX_COST_USD"
+        --output-dir "$RUNNER_TEMP/skill-evals-results" --keep-temp
+        --trust-plugin --no-publish
+      shell: bash
+      env:
+        RUNS: ${{ inputs.runs }}
+        MAX_COST_USD: ${{ inputs.max-cost-usd }}
+    - uses: actions/upload-artifact@v7
+      if: always()
+      with:
+        name: skill-evals-${{ inputs.pass }}-results
+        path: ${{ runner.temp }}/skill-evals-results/
+    - uses: actions/upload-artifact@v7
+      if: always()
+      with:
+        name: skill-evals-${{ inputs.pass }}-traces
+        path: /tmp/claude-eval-*/out/
+        if-no-files-found: error

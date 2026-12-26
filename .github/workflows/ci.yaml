@@ -1,0 +1,83 @@
+name: rulebear agent plugin CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - &checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.2.0
+        with:
+          enable-cache: false
+      - run: uvx ruff@0.17.1 check
+      - run: uvx ruff@0.17.1 format --check
+      - run: uvx pytest@9.1.1 tests
+      - run: npm install --global @anthropic-ai/claude-code@2.1.319
+      - run: claude plugin validate .
+  # The skill evals call a model, so on a pull request they run only when it is out of draft
+  # and changes something they test. A pull request from a fork can't read the token.
+  changes:
+    if: >-
+      github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request'
+      && !github.event.pull_request.draft
+      && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      skill-evals: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.skill-evals }}
+    steps:
+      - *checkout
+      - id: filter
+        if: github.event_name == 'pull_request'
+        uses: dorny/paths-filter@v4
+        with:
+          filters: |
+            skill-evals:
+              - 'plugin/skills/**'
+              - 'plugin/evals/**'
+              - 'plugin/.claude-plugin/**'
+              - '.github/workflows/ci.yaml'
+              - '.github/actions/skill-evals/**'
+  # Each cost ceiling is about four times the pass's expected cost for three cases, so a
+  # runaway agent stops the paid run.
+  skill-evals-validity:
+    needs: changes
+    if: needs.changes.outputs.skill-evals == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - *checkout
+      - uses: ./.github/actions/skill-evals
+        with:
+          pass: validity
+          runs: 1
+          max-cost-usd: 1
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+  skill-evals-reliability:
+    needs: skill-evals-validity
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - *checkout
+      - uses: ./.github/actions/skill-evals
+        with:
+          pass: reliability
+          runs: 2
+          max-cost-usd: 2
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

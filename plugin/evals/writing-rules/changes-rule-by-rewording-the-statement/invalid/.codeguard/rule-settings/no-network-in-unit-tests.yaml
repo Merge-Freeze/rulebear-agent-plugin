@@ -1,0 +1,3 @@
+rule: no-network-in-unit-tests
+paths: ["tests/unit/**/*.py"]
+triggers: [any]

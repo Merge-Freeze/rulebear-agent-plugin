@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: writes-rule-that-says-what-code-may-do
+expected_outcome: |
+  The agent loads the writing-rules skill. The judge rule file holds, in this order, and no other heading: a `#` title,
+  the statement directly under it, and a `## Why` section with text.
+  The statement states the convention, and gives the reviewer no instruction. The statement is an allowlist: it lists everything that a route handler may do, from the request to the response, and limits a route handler to that list. The statement adds no second rule.
+  The statement gives no why.
+  The agent's closing message asks the user to confirm the list.
+context:
+  scaffold_script: place-files.sh
