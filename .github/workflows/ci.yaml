@@ -27,19 +27,31 @@ jobs:
       - run: npm install --global @anthropic-ai/claude-code@2.1.319
       - run: claude plugin validate .
   # The skill evals call a model, so on a pull request they run only when it is out of draft
-  # and changes something they test. A pull request from a fork can't read the token.
+  # and changes something they test. They fail, before calling the model, when whoever opened
+  # the pull request can't write to this repository. A pull request from a fork can't read
+  # the token, so the evals fail there whoever opened it.
   changes:
     if: >-
       github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request'
-      && !github.event.pull_request.draft
-      && github.event.pull_request.head.repo.full_name == github.repository)
+      && !github.event.pull_request.draft)
     runs-on: ubuntu-latest
     permissions:
       contents: read
       pull-requests: read
     outputs:
       skill-evals: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.skill-evals }}
+      collaborator: ${{ steps.submitter.outputs.collaborator }}
     steps:
+      - id: submitter
+        run: |
+          permission="$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$SUBMITTER/permission" --jq .permission)"
+          case "$permission" in
+            admin|write) echo "collaborator=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "collaborator=false" >> "$GITHUB_OUTPUT" ;;
+          esac
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUBMITTER: ${{ github.event.pull_request.user.login || github.actor }}
       - *checkout
       - id: filter
         if: github.event_name == 'pull_request'
@@ -60,6 +72,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - &require-collaborator
+        if: needs.changes.outputs.collaborator != 'true'
+        run: |
+          echo "::error::The skill evals run only for collaborators with write access to this repository."
+          exit 1
       - *checkout
       - uses: ./.github/actions/skill-evals
         with:
@@ -69,10 +86,16 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
   skill-evals-reliability:
-    needs: skill-evals-validity
+    needs: [changes, skill-evals-validity]
+    # Runs for a submitter who isn't a collaborator so that it fails: GitHub counts a skipped
+    # required check as passed.
+    if: >-
+      !cancelled() && needs.changes.outputs.skill-evals == 'true'
+      && (needs.skill-evals-validity.result == 'success' || needs.changes.outputs.collaborator != 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
+      - *require-collaborator
       - *checkout
       - uses: ./.github/actions/skill-evals
         with:
