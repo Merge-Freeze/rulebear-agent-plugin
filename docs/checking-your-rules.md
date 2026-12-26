@@ -13,13 +13,13 @@ tests for you. This page is about what can go wrong and how you find out.
 
 | Check | Finds | Command | Calls a model? |
 |---|---|---|---|
-| [Config validation](#config-validation) | Mistakes in the rule's files | `rulebear test` | No |
+| [Config validation](#config-validation) | Mistakes in the rule's files | `rulebear validate` | No |
 | [Pattern tests](#pattern-tests) | A pattern that matches the wrong code | `rulebear test` | No |
-| [Trigger checks](#trigger-checks) | A judge that is never asked | `rulebear test` | No |
+| [Trigger checks](#trigger-checks) | A judge that is never asked | `rulebear validate` | No |
 | [Evals](#evals) | A judge that answers wrongly | `rulebear eval` | Yes |
 
-Run both commands from your project's root. `rulebear test` costs nothing, and the same
-files give the same result every time, so run it after every edit.
+Run the commands from your project's root. `rulebear validate` and `rulebear test` cost
+nothing, and the same files give the same result every time, so run them after every edit.
 
 ## Config validation
 
@@ -35,7 +35,7 @@ triggers: [number-literal]
 severty: warning
 ```
 
-`rulebear test` fails and names the mistake:
+`rulebear validate` fails and names the mistake:
 
 ```
 … is invalid:
@@ -45,7 +45,7 @@ severty: warning
 It fails the same way for a `rule` that doesn't exist or a trigger that doesn't exist. So
 does `rulebear review`, which checks your code against your rules.
 
-It also fails on broken YAML, and on a judge rule file without a `# ` title, a
+It also fails on broken YAML in a rule's files, and on a judge rule file without a `# ` title, a
 statement and a `## Why` section.
 
 ## Pattern tests
@@ -78,19 +78,22 @@ A **trigger** says which kind of change is worth asking the judge about. With
 not otherwise. This saves time and money. But if a trigger misses, the judge never sees the
 code, and the rule silently does nothing.
 
-`rulebear test` checks your triggers against your [eval](#evals) examples. Say one of them
+`rulebear validate` checks your triggers against your [eval](#evals) examples. Say one of them
 adds this line, and the judge should reject it:
 
 ```python
 price = 4.50
 ```
 
-If the rule's settings say `triggers: [string-literal]`, `rulebear test` fails, because
+If the rule's settings say `triggers: [string-literal]`, `rulebear validate` fails, because
 this change has a number and no text in quotes. It also fails if an example's file is
 outside the rule's `paths`.
 
 Every example, `valid` ones too, needs to set off a trigger, or the judge would never be
 asked about it.
+
+`rulebear validate` also warns about a trigger so broad, such as `any`, that the judge is
+asked about almost every change.
 
 ## Evals
 
