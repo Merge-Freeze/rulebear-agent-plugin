@@ -118,6 +118,8 @@ The rule file is plain Markdown with no frontmatter. It holds only these, in thi
 4. `## Why`, which holds only the harm that the rule prevents. The judge reads it with the
    statement.
 
+Use the same term for the same thing in the statement, the steps and `## Why`.
+
 ### Write the statement
 
 Read only the file for the request, and write the statement as it says:
@@ -135,7 +137,6 @@ left.
 - In a step that can leave nothing to judge, say to stop because the rule is not broken.
 - Write each step in short, simple sentences.
 - Make the steps decide what the statement forbids, no more and no less.
-- Use the same term for the same thing in the statement, the steps and `## Why`.
 
 ### Trigger on every shape of the code that breaks the rule
 
