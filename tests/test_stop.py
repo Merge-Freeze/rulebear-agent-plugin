@@ -9,12 +9,12 @@ from types import ModuleType
 import pytest
 
 PLUGIN = Path(__file__).resolve().parent.parent / "plugin"
-STOP_COMMAND = 'uv run --quiet --script "${CLAUDE_PLUGIN_ROOT}/hooks/stop.py"'
+STOP_SCRIPT = PLUGIN / "hooks" / "stop.py"
 
 
 @pytest.fixture(scope="module")
 def stop() -> ModuleType:
-    loader = SourceFileLoader("stop", str(PLUGIN / "hooks" / "stop.py"))
+    loader = SourceFileLoader("stop", str(STOP_SCRIPT))
     module = ModuleType(loader.name)
     module.__file__ = loader.path
     sys.modules[loader.name] = module
@@ -156,15 +156,7 @@ class TestResponse:
         }
 
 
-class TestHookCommand:
-    @pytest.mark.parametrize("event", ["Stop", "SubagentStop"])
-    def test_every_stop_runs_the_hook(self, event):
-        hooks = json.loads((PLUGIN / "hooks" / "hooks.json").read_text())["hooks"]
-
-        commands = [hook["command"] for group in hooks[event] for hook in group["hooks"]]
-
-        assert commands == [STOP_COMMAND]
-
+class TestScript:
     @pytest.mark.parametrize(
         ("host_environment", "host"),
         [({}, "claude-code"), ({"PLUGIN_ROOT": str(PLUGIN)}, "codex")],
@@ -181,14 +173,13 @@ class TestHookCommand:
         codeguard.chmod(0o755)
 
         result = subprocess.run(
-            ["sh", "-c", STOP_COMMAND],
+            ["uv", "run", "--quiet", "--script", STOP_SCRIPT],
             input="{}",
             capture_output=True,
             text=True,
             check=True,
             env={
                 **os.environ,
-                "CLAUDE_PLUGIN_ROOT": str(PLUGIN),
                 "CODEGUARD": str(codeguard),
                 **host_environment,
             },

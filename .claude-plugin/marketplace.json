@@ -3,7 +3,7 @@
   "owner": {
     "name": "Craig Israel"
   },
-  "description": "Checks an agent's changes against the project's rules.",
+  "description": "Makes coding agents follow your project's coding conventions.",
   "plugins": [
     {
       "name": "codeguard",

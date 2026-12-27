@@ -7,7 +7,7 @@ access to this repository, or if it comes from a fork.
 
 ## The tests
 
-The tests cover the plugin's hooks, and call neither codeguard nor a model:
+The tests cover `plugin/hooks/stop.py`, and call neither codeguard nor a model:
 
 ```sh
 uvx pytest tests
@@ -87,7 +87,12 @@ says how to write a case and its graders.
 
 ## Run your clone in a project
 
-Point a project's hooks at this clone.
+The plugin and the review hook run from a clone separately.
+
+For the review hook, name the clone's `plugin/hooks/stop.py` in the project's own hook
+command. Edits to it apply on the next hook run.
+
+For the plugin:
 
 - Claude Code: in the project's `.claude/settings.local.json`, declare the marketplace
   as a directory, which replaces the GitHub entry for you only
@@ -101,8 +106,7 @@ Point a project's hooks at this clone.
     }
   }
   ```
-  Edits to `plugin/hooks/stop.py` apply on the next hook run. Edits to `hooks.json` or
-  `plugin.json` need `/reload-plugins`.
+  Edits to `plugin.json` need `/reload-plugins`.
 - Codex:
   ```sh
   codex plugin marketplace add /path/to/rulebear-agent-plugin
@@ -110,4 +114,4 @@ Point a project's hooks at this clone.
   ```
   Run `codex plugin add` again after each edit.
 
-To choose the codeguard that the hooks run, start the agent with `CODEGUARD=<path>`.
+To choose the codeguard that `stop.py` runs, start the agent with `CODEGUARD=<path>`.

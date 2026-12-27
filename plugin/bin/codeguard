@@ -1,5 +1,5 @@
 #!/bin/sh
-# Runs the codeguard CLI that the hooks call.
+# Runs the codeguard CLI.
 # TODO: set CODEGUARD_SOURCE to the CLI's install source, and CODEGUARD_REF to its release.
 # The source is not decided yet, so this script stops until it is.
 set -eu
