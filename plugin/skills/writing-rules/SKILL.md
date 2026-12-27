@@ -37,6 +37,7 @@ keeps or breaks the rule, not by the words of the request.
   - Use common words. Call each thing by the name that developers already use for it. A
     description, a made-up phrase or a clever word in place of that name makes the reader
     work out what you mean.
+  - Use one term for each thing throughout the rule.
   - Say each thing once, as directly as you can.
   - Leave out any word that the meaning doesn't need.
   - Read each sentence back as they would, and rewrite any that has to be read twice.
@@ -57,7 +58,7 @@ keeps or breaks the rule, not by the words of the request.
   thing. For a convention about many, describe what they have in common.
 - Give every rule a why: the harm the rule prevents, in one or two sentences, so that
   whoever later changes the project's code or design can tell whether the rule still
-  holds.
+  holds. The why covers only what the rule forbids.
 - Set `severity: error` on a rule when rulebear must block the coding agent and fail
   CI on code that breaks it. With `severity: warning`, rulebear only reports that code
   to the user.
