@@ -1,6 +1,6 @@
 # rulebear agent plugin
 
-A plugin for Claude Code and Codex. It ships the `writing-rules` skill, which writes your project's rules for you. It also holds `plugin/hooks/stop.py`, which reviews the agent's changes against those rules when a project's own hooks run it.
+A plugin for Claude Code and Codex. It ships the `writing-rules` skill, which writes your project's rules for you.
 
 Full documentation is hosted at <https://DOCS-URL-PLACEHOLDER>. This README covers only how to install and use the plugin.
 
