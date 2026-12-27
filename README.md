@@ -1,17 +1,17 @@
 # rulebear agent plugin
 
-A plugin for Claude Code and Codex. When the agent stops, it reviews the agent's changes against your project's rules and blocks on errors until they're fixed. It also ships the `writing-rules` skill, which writes rules for you.
+A plugin for Claude Code and Codex. It ships the `writing-rules` skill, which writes your project's rules for you.
 
 Full documentation is hosted at <https://DOCS-URL-PLACEHOLDER>. This README covers only how to install and use the plugin.
 
 ## What's in the plugin
 
-- Stop and SubagentStop hooks that run `codeguard review` on the agent's changes.
 - The `writing-rules` skill. Ask the agent for a rule and the skill writes it, with its tests.
+- `plugin/hooks/stop.py`, which runs `codeguard review`. The plugin registers no hooks, so a project registers this script as its own Stop hook.
 
 ## Requirements
 
-- [uv](https://docs.astral.sh/uv/getting-started/installation/). The hooks run the codeguard CLI through it, and the first review takes longer while uv fetches it.
+- [uv](https://docs.astral.sh/uv/getting-started/installation/). `stop.py` and the codeguard CLI run through it, and the first run takes longer while uv fetches it.
 - A project with a `.codeguard/` directory. See the [hosted docs](https://DOCS-URL-PLACEHOLDER) for how to set one up.
 
 ## Install
@@ -30,13 +30,11 @@ codex plugin marketplace add Merge-Freeze/rulebear-agent-plugin
 codex plugin add codeguard@codeguard
 ```
 
-Then trust the plugin's hooks in `/hooks`. Codex skips a plugin's hooks until you do.
-
 ## Use
 
-- Let the agent work. When it stops, the hook reviews its changes. Errors go back to the agent as required fixes, and warnings show to you.
+- With the script registered in your project, let the agent work. When it stops, the hook reviews its changes. Errors go back to the agent as required fixes, and warnings show to you.
 - To add or change a rule, ask the agent for it. The `writing-rules` skill handles the request.
-- To run the CLI yourself, set `CODEGUARD=<path>` to its binary before starting the agent.
+- To run another build of the CLI, set `CODEGUARD=<path>` to its binary before starting the agent.
 
 ## Update
 
