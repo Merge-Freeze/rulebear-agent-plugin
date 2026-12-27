@@ -100,9 +100,12 @@ cases:
   - name: a price read from the menu
     inputs:
       after: |
-        price = menu.price_of("tea")
+        price = menu.price_of(item_number=2)
     expected: valid
 ```
+
+Each case's change needs to set off one of the rule's triggers, here a number. Otherwise the
+judge isn't asked, and `rulebear eval` fails the case.
 
 Before you spend anything on the judge, `rulebear test` checks that each case is well
 formed, belongs to a judge rule, uses a file inside the rule's `paths` and changes some
