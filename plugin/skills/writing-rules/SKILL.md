@@ -1,14 +1,14 @@
 ---
 name: writing-rules
-description: Says how to write a codeguard rule well, with its binding, tests and evals. Use whenever someone asks to write or change a codeguard rule, or asks codeguard to check a convention, even if you already know ast-grep.
+description: Says how to write a rulebear rule well, with its binding, tests and evals. Use whenever someone asks to write or change a rulebear rule, or asks rulebear to check a convention, even if you already know ast-grep.
 ---
 
-# Writing codeguard rules
+# Writing rulebear rules
 
 The request decides what the rule covers. Write that rule, and use this skill for how to
 write it.
 
-A rule states one convention for code, and codeguard reviews changes against it. A
+A rule states one convention for code, and rulebear reviews changes against it. A
 pattern rule is an ast-grep rule that matches code by its syntax. A judge rule states a
 convention in prose, and a model, the judge, decides whether each change keeps it.
 
@@ -40,15 +40,15 @@ keeps or breaks the rule, not by the words of the request.
   - Say each thing once, as directly as you can.
   - Leave out any word that the meaning doesn't need.
   - Read each sentence back as they would, and rewrite any that has to be read twice.
-- Put a rule's files in the project's `.codeguard/` directory. A rule package is a
-  repository with `codeguard-package.yaml`, and groups its rules in rulesets, one
+- Put a rule's files in the project's `.rulebear/` directory. A rule package is a
+  repository with `rulebear-package.yaml`, and groups its rules in rulesets, one
   directory each. In a rule package, put the files in the ruleset's directory. 
   "Writing a judge rule" and "Writing a pattern rule" give each file's path inside
-  `.codeguard/` or the ruleset's directory.
+  `.rulebear/` or the ruleset's directory.
 - Write one rule for each convention in the request. A convention checked by pattern
   rules gets one pattern rule for each language of the code that the convention covers.
 - Before writing a rule, read the project's own rules and the rulesets that
-  `.codeguard/config.yaml` opts into.
+  `.rulebear/config.yaml` opts into.
 - When another rule requires code that breaks the new rule, or the same code would break
   both rules, tell the user which rules conflict and on what code.
 - Make sure that idiomatic code, which uses the language and its libraries the way they
@@ -58,15 +58,15 @@ keeps or breaks the rule, not by the words of the request.
 - Give every rule a why: the harm the rule prevents, in one or two sentences, so that
   whoever later changes the project's code or design can tell whether the rule still
   holds.
-- Set `severity: error` on a rule when codeguard must block the coding agent and fail
-  CI on code that breaks it. With `severity: warning`, codeguard only reports that code
+- Set `severity: error` on a rule when rulebear must block the coding agent and fail
+  CI on code that breaks it. With `severity: warning`, rulebear only reports that code
   to the user.
 - To change a rule from a ruleset for this project, override or exclude it in
-  `.codeguard/config.yaml`. Never copy it into `.codeguard/`.
+  `.rulebear/config.yaml`. Never copy it into `.rulebear/`.
 
 ### Cases
 
-A case is code and the outcome that codeguard must give it. A pattern rule has test
+A case is code and the outcome that rulebear must give it. A pattern rule has test
 cases, and a judge rule has eval cases.
 
 - Use made-up code and names, so that a case shows the convention rather than one thing
@@ -87,7 +87,7 @@ A judge rule is one file, with a binding and a rule eval beside it. Write all th
 files in the same pass.
 
 - The rule file, `judge-rules/<id>.md`. The rule's id is the file's name without `.md`.
-- The binding, `rule-settings/<id>.yaml`. It decides which changes codeguard reviews with
+- The binding, `rule-settings/<id>.yaml`. It decides which changes rulebear reviews with
   the rule, and whether breaking the rule blocks. It sets:
   - `rule`: the rule's id;
   - `paths`: globs of the files the rule reviews;
@@ -126,7 +126,7 @@ Read only the file for the request, and write the statement as it says:
 
 ### Trigger on every shape of the code that breaks the rule
 
-A trigger is a change kind or a gate. A change kind is a kind of code that codeguard
+A trigger is a change kind or a gate. A change kind is a kind of code that rulebear
 finds in a changed file. A gate is an ast-grep rule that matches the code that the judge
 must see.
 
@@ -140,7 +140,7 @@ reported.
   the rule is about.
 - Trigger on the narrowest node that holds the code that breaks the rule. A wider
   trigger costs judge calls. `any` calls the judge on every change, and `code`,
-  `function-body` and `function-signature` on almost every change. `codeguard test` warns
+  `function-body` and `function-signature` on almost every change. `rulebear test` warns
   on all four.
 - The change kinds are `comment`, `docstring`, `import`, `function-signature`,
   `function-body`, `test-function`, `fixture`, `helper-function`, `class-header`,
@@ -195,7 +195,7 @@ the code that shows whether it breaks or keeps the rule.
   `stopBy: end` on `has` or `inside` searches every descendant or ancestor: outside a
   `not`, use it only when the shape breaks the rule in every position.
 - Put the rule's why in `metadata.why`, and in its `note` with the fix. Put neither the
-  why nor the fix in comments. codeguard prints the note under each report, so the note is
+  why nor the fix in comments. rulebear prints the note under each report, so the note is
   what whoever fixes the code reads.
 - Set `severity` in the rule file.
 - Scope the rule with its binding's `paths` and `exclude_paths`, never with ast-grep's

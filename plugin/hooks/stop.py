@@ -6,10 +6,10 @@
 
 Usage: uv run --script stop.py
 
-Runs `bin/codeguard`, which runs the codeguard CLI.
-`CODEGUARD=<path>` runs another build instead, such as a checkout's `.venv/bin/codeguard`.
+Runs `bin/rulebear`, which runs the rulebear CLI.
+`RULEBEAR=<path>` runs another build instead, such as a checkout's `.venv/bin/rulebear`.
 
-Blocking diagnostics go to the agent in `reason`; everything else, codeguard's own
+Blocking diagnostics go to the agent in `reason`; everything else, rulebear's own
 failures included, goes to the user in `systemMessage`. Always exits 0 with one JSON
 object, which both hosts read the same way.
 """
@@ -23,16 +23,16 @@ from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
 
-BUNDLED = Path(__file__).resolve().parent.parent / "bin" / "codeguard"
-NOT_REVIEWED = "codeguard review failed, so these changes were not reviewed."
+BUNDLED = Path(__file__).resolve().parent.parent / "bin" / "rulebear"
+NOT_REVIEWED = "rulebear review failed, so these changes were not reviewed."
 REQUIRED_FIXES = (
     "These errors are required fixes, not suggestions. Fix the code. If the fix needs a "
-    "decision, ask the user. Don't change .codeguard/config.yaml to silence them."
+    "decision, ask the user. Don't change .rulebear/config.yaml to silence them."
 )
 
 
 def _lines(lines: dict[str, object]) -> str:
-    """A range as codeguard shows it: `9` for one line, `9-11` for several."""
+    """A range as rulebear shows it: `9` for one line, `9-11` for several."""
     start, end = lines["start"], lines["end"]
     return str(start) if start == end else f"{start}-{end}"
 
@@ -61,10 +61,10 @@ def response(host: Host) -> dict[str, str]:
 
 
 def run_review(host: Host) -> subprocess.CompletedProcess[str]:
-    codeguard = os.environ.get("CODEGUARD", str(BUNDLED))
+    rulebear = os.environ.get("RULEBEAR", str(BUNDLED))
     return subprocess.run(
         [
-            codeguard,
+            rulebear,
             "review",
             "--format",
             "json",
@@ -128,7 +128,7 @@ def diagnostics_response(diagnostics: list[Diagnostic]) -> dict[str, str]:
         result["decision"] = "block"
         result["reason"] = "\n".join([*blocking, REQUIRED_FIXES])
     if other:
-        result["systemMessage"] = "\n".join(["codeguard warnings:", *other])
+        result["systemMessage"] = "\n".join(["rulebear warnings:", *other])
     return result
 
 

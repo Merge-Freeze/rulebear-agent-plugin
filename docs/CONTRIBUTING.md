@@ -7,7 +7,7 @@ access to this repository, or if it comes from a fork.
 
 ## The tests
 
-The tests cover `plugin/hooks/stop.py`, and call neither codeguard nor a model:
+The tests cover `plugin/hooks/stop.py`, and call neither rulebear nor a model:
 
 ```sh
 uvx pytest tests
@@ -23,7 +23,7 @@ It says what the skill must be and how to write its evals.
 
 The authoring-writing-rules skill and the
 [writing-skills skill](../.claude/skills/writing-skills/SKILL.md) it loads draw on these
-sources. Guidance none of them covers is codeguard's own decision.
+sources. Guidance none of them covers is rulebear's own decision.
 
 - [The new rules of context engineering for Claude 5 generation models](https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/)
   (Jul 24, 2026):
@@ -100,7 +100,7 @@ For the plugin:
   ```json
   {
     "extraKnownMarketplaces": {
-      "codeguard": {
+      "rulebear": {
         "source": { "source": "directory", "path": "/path/to/rulebear-agent-plugin" }
       }
     }
@@ -110,8 +110,8 @@ For the plugin:
 - Codex:
   ```sh
   codex plugin marketplace add /path/to/rulebear-agent-plugin
-  codex plugin add codeguard@codeguard
+  codex plugin add rulebear@rulebear
   ```
   Run `codex plugin add` again after each edit.
 
-To choose the codeguard that `stop.py` runs, start the agent with `CODEGUARD=<path>`.
+To choose the rulebear that `stop.py` runs, start the agent with `RULEBEAR=<path>`.
