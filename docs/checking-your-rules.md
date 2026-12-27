@@ -73,8 +73,7 @@ code.
 
 A **trigger** says which kind of change is worth asking the judge about. With
 `triggers: [number-literal]`, the judge is asked when a changed line contains a number, and
-not otherwise. This saves time and money. But if a trigger misses, the judge never sees the
-code, and the rule silently does nothing.
+not otherwise. This saves time and money.
 
 `rulebear test` warns about a trigger so broad, such as `any`, that the judge is asked about
 almost every change.
@@ -103,9 +102,6 @@ cases:
         price = menu.price_of(item_number=2)
     expected: valid
 ```
-
-Each case's change needs to set off one of the rule's triggers, here a number. Otherwise the
-judge isn't asked, and `rulebear eval` fails the case.
 
 Before you spend anything on the judge, `rulebear test` checks that each case is well
 formed, belongs to a judge rule, uses a file inside the rule's `paths` and changes some
