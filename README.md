@@ -7,7 +7,7 @@ Full documentation is hosted at <https://DOCS-URL-PLACEHOLDER>. This README cove
 ## What's in the plugin
 
 - The `writing-rules` skill. Ask the agent for a rule and the skill writes it, with its tests.
-- `plugin/hooks/stop.py`, which runs `codeguard review`. The plugin registers no hooks, so a project registers this script as its own Stop and SubagentStop hooks.
+- `plugin/hooks/stop.py`, which runs `codeguard review`. The plugin registers no hooks, so a project registers this script as its own Stop hook.
 
 ## Requirements
 
