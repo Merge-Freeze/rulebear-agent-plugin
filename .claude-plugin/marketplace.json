@@ -1,12 +1,12 @@
 {
-  "name": "codeguard",
+  "name": "rulebear",
   "owner": {
     "name": "Craig Israel"
   },
-  "description": "Checks an agent's changes against the project's rules.",
+  "description": "Makes coding agents follow your project's coding conventions.",
   "plugins": [
     {
-      "name": "codeguard",
+      "name": "rulebear",
       "source": "./plugin",
       "description": "Makes coding agents follow your project's coding conventions."
     }

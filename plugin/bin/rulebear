@@ -1,0 +1,11 @@
+#!/bin/sh
+# TODO: set RULEBEAR_SOURCE to the CLI's install source, and RULEBEAR_REF to its release.
+# The source is not decided yet, so this script stops until it is.
+set -eu
+source="${RULEBEAR_SOURCE:-}"
+ref="${RULEBEAR_REF:-}"
+if [ -z "$source" ] || [ -z "$ref" ]; then
+  echo "rulebear: RULEBEAR_SOURCE and RULEBEAR_REF are not set." >&2
+  exit 2
+fi
+exec uvx --quiet --from "git+$source@$ref" rulebear "$@"

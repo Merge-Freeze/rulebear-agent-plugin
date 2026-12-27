@@ -2,11 +2,12 @@
 
 CI ([`ci.yaml`](../.github/workflows/ci.yaml)) runs the tests on every pull request. It
 runs the skill evals on a pull request that is out of draft and changes the skill or its
-evals.
+evals. The evals fail without running if whoever opened the pull request doesn't have write
+access to this repository, or if it comes from a fork.
 
 ## The tests
 
-The tests cover the plugin's hooks, and call neither codeguard nor a model:
+The tests cover `plugin/hooks/stop.py`, and call neither rulebear nor a model:
 
 ```sh
 uvx pytest tests
@@ -22,7 +23,7 @@ It says what the skill must be and how to write its evals.
 
 The authoring-writing-rules skill and the
 [writing-skills skill](../.claude/skills/writing-skills/SKILL.md) it loads draw on these
-sources. Guidance none of them covers is codeguard's own decision.
+sources. Guidance none of them covers is rulebear's own decision.
 
 - [The new rules of context engineering for Claude 5 generation models](https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/)
   (Jul 24, 2026):
@@ -86,7 +87,12 @@ says how to write a case and its graders.
 
 ## Run your clone in a project
 
-Point a project's hooks at this clone.
+The plugin and the review hook run from a clone separately.
+
+For the review hook, name the clone's `plugin/hooks/stop.py` in the project's own hook
+command. Edits to it apply on the next hook run.
+
+For the plugin:
 
 - Claude Code: in the project's `.claude/settings.local.json`, declare the marketplace
   as a directory, which replaces the GitHub entry for you only
@@ -94,19 +100,18 @@ Point a project's hooks at this clone.
   ```json
   {
     "extraKnownMarketplaces": {
-      "codeguard": {
+      "rulebear": {
         "source": { "source": "directory", "path": "/path/to/rulebear-agent-plugin" }
       }
     }
   }
   ```
-  Edits to `plugin/hooks/stop.py` apply on the next hook run. Edits to `hooks.json` or
-  `plugin.json` need `/reload-plugins`.
+  Edits to `plugin.json` need `/reload-plugins`.
 - Codex:
   ```sh
   codex plugin marketplace add /path/to/rulebear-agent-plugin
-  codex plugin add codeguard@codeguard
+  codex plugin add rulebear@rulebear
   ```
   Run `codex plugin add` again after each edit.
 
-To choose the codeguard that the hooks run, start the agent with `CODEGUARD=<path>`.
+To choose the rulebear that `stop.py` runs, start the agent with `RULEBEAR=<path>`.

@@ -9,12 +9,12 @@ from types import ModuleType
 import pytest
 
 PLUGIN = Path(__file__).resolve().parent.parent / "plugin"
-STOP_COMMAND = 'uv run --quiet --script "${CLAUDE_PLUGIN_ROOT}/hooks/stop.py"'
+STOP_SCRIPT = PLUGIN / "hooks" / "stop.py"
 
 
 @pytest.fixture(scope="module")
 def stop() -> ModuleType:
-    loader = SourceFileLoader("stop", str(PLUGIN / "hooks" / "stop.py"))
+    loader = SourceFileLoader("stop", str(STOP_SCRIPT))
     module = ModuleType(loader.name)
     module.__file__ = loader.path
     sys.modules[loader.name] = module
@@ -74,7 +74,7 @@ class TestReviewResponse:
     def test_warning_goes_to_the_user(self, stop):
         assert stop.review_response(review(warning())) == {
             "systemMessage": (
-                "codeguard warnings:\n"
+                "rulebear warnings:\n"
                 "a.py:1: warning no-breakpoint: Remove breakpoint(). [9b2e4c6d8f10]"
             )
         }
@@ -91,7 +91,7 @@ class TestReviewResponse:
                 f"{stop.REQUIRED_FIXES}"
             ),
             "systemMessage": (
-                "codeguard warnings:\n"
+                "rulebear warnings:\n"
                 "a.py:2: warning no-breakpoint: Remove breakpoint(). [9b2e4c6d8f10]"
             ),
         }
@@ -116,7 +116,7 @@ class TestReviewResponse:
 
         assert response == {
             "systemMessage": (
-                "codeguard warnings:\n"
+                "rulebear warnings:\n"
                 "a.py: warning no-breakpoint: The judge call failed. [9b2e4c6d8f10]"
             )
         }
@@ -145,9 +145,9 @@ class TestReviewResponse:
 
 
 class TestResponse:
-    def test_missing_codeguard_goes_to_the_user(self, stop, tmp_path, monkeypatch):
-        missing = tmp_path / "codeguard"
-        monkeypatch.setenv("CODEGUARD", str(missing))
+    def test_missing_rulebear_goes_to_the_user(self, stop, tmp_path, monkeypatch):
+        missing = tmp_path / "rulebear"
+        monkeypatch.setenv("RULEBEAR", str(missing))
 
         assert stop.response(stop.Host.CLAUDE_CODE) == {
             "systemMessage": (
@@ -156,15 +156,7 @@ class TestResponse:
         }
 
 
-class TestHookCommand:
-    @pytest.mark.parametrize("event", ["Stop", "SubagentStop"])
-    def test_every_stop_runs_the_hook(self, event):
-        hooks = json.loads((PLUGIN / "hooks" / "hooks.json").read_text())["hooks"]
-
-        commands = [hook["command"] for group in hooks[event] for hook in group["hooks"]]
-
-        assert commands == [STOP_COMMAND]
-
+class TestScript:
     @pytest.mark.parametrize(
         ("host_environment", "host"),
         [({}, "claude-code"), ({"PLUGIN_ROOT": str(PLUGIN)}, "codex")],
@@ -174,22 +166,21 @@ class TestHookCommand:
     ):
         monkeypatch.delenv("PLUGIN_ROOT", raising=False)
         arguments = tmp_path / "arguments"
-        codeguard = tmp_path / "codeguard"
-        codeguard.write_text(
+        rulebear = tmp_path / "rulebear"
+        rulebear.write_text(
             f"#!/bin/sh\necho \"$@\" > '{arguments}'\necho '{{\"diagnostics\": []}}'\n"
         )
-        codeguard.chmod(0o755)
+        rulebear.chmod(0o755)
 
         result = subprocess.run(
-            ["sh", "-c", STOP_COMMAND],
+            ["uv", "run", "--quiet", "--script", STOP_SCRIPT],
             input="{}",
             capture_output=True,
             text=True,
             check=True,
             env={
                 **os.environ,
-                "CLAUDE_PLUGIN_ROOT": str(PLUGIN),
-                "CODEGUARD": str(codeguard),
+                "RULEBEAR": str(rulebear),
                 **host_environment,
             },
         )
