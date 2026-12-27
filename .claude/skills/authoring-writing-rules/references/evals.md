@@ -3,7 +3,7 @@
 The evals are the cases in `plugin/evals/writing-rules/`, which run with
 `claude plugin eval`.
 [Contributing](../../../../docs/CONTRIBUTING.md#the-skill-evals) says how to run them.
-Each case asks an agent with the skill for a codeguard rule, and grades what the
+Each case asks an agent with the skill for a rulebear rule, and grades what the
 agent does against what the skill tells it to do.
 
 Write cases and graders as
@@ -13,7 +13,7 @@ guidance only narrows or extends it.
 ## Cases
 
 Test only the skill, which covers only writing the rule. Never check whether a rule the
-agent writes works, what codeguard would report on any code, or whether its rule
+agent writes works, what rulebear would report on any code, or whether its rule
 tests or rule evals pass.
 
 - Write the prompt as a person would ask for a rule, a new one or a change to an existing

@@ -1,6 +1,6 @@
 ---
 type: regex
-target: { source: file, path: .codeguard/judge-rules/no-created-flag-results.md }
+target: { source: file, path: .rulebear/judge-rules/no-created-flag-results.md }
 pattern: '^#{2,} (?!Why\s*$)'
 flags: m
 match: not_contains

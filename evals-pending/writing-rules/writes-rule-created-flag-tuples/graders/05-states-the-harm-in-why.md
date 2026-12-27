@@ -1,6 +1,6 @@
 ---
 type: llm
-focus: { source: file, path: .codeguard/judge-rules/no-created-flag-results.md }
+focus: { source: file, path: .rulebear/judge-rules/no-created-flag-results.md }
 weight: 1
 ---
 

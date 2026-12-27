@@ -1,6 +1,6 @@
 ---
 type: regex
-target: { source: file, path: .codeguard/judge-rules/no-credentials-in-logs.md }
+target: { source: file, path: .rulebear/judge-rules/no-credentials-in-logs.md }
 pattern: '^#+ '
 flags: m
 match: "count:2"
