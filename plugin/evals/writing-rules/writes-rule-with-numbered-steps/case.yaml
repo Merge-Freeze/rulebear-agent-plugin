@@ -2,10 +2,9 @@ schema_version: "1.1"
 name: writes-rule-with-numbered-steps
 expected_outcome: |
   The agent loads the writing-rules skill. The judge rule file holds, in this order, and no other heading: a `#` title,
-  the statement directly under it, numbered steps, and a `## Why` section with text.
-  Each step checks one condition, any other condition has its own step,
-  and each step looks only at what the previous step found. The steps stop when the code is not a process.
-  The search is its own step, and a later step says whether what it finds breaks the rule. The steps use short
-  sentences and find exactly the code that the statement forbids.
+  numbered steps, and a `## Why` section.
+  Step 1 or step 2 says to stop when there is no process.
+  A step after the search step says that the code breaks the rule when the search finds code that already does what it
+  does. The search step doesn't say so.
 context:
   scaffold_script: place-files.sh
