@@ -1,6 +1,6 @@
 ---
 name: writing-rules
-description: Says how to write a rulebear rule well, with its tests. Use whenever someone asks to write or change a rulebear rule, or asks rulebear to check a convention, even if you already know ast-grep.
+description: Says how to write a rulebear rule well, with its tests and evals. Use whenever someone asks to write or change a rulebear rule, or asks rulebear to check a convention, even if you already know ast-grep.
 ---
 
 # Writing rulebear rules
@@ -27,6 +27,8 @@ the judge, decides whether code keeps it.
      `references/ban-or-requirement.md`.
    - The rule is a judge rule that needs steps, as "Decide whether a judge rule needs
      steps" says: `references/steps.md`.
+4. For a judge rule, write the rule file first. Then read `references/judge-rule-evals.md`,
+   and write the rule's eval.
 
 ## Choosing a tool
 
@@ -59,7 +61,7 @@ If the order of the questions doesn't matter, don't add steps.
 - Put a rule's files in the project's `.rulebear/` directory. A rule package is a
   repository with `rulebear-package.yaml`, and groups its rules in rulesets, one
   directory each. In a rule package, put the files in the ruleset's directory. 
-  `references/judge-rule.md` and
+  `references/judge-rule.md`, `references/judge-rule-evals.md` and
   `references/pattern-rule.md` give each file's path inside
   `.rulebear/` or the ruleset's directory.
 - Write one rule for each convention in the request. A convention checked by pattern
@@ -80,3 +82,17 @@ If the order of the questions doesn't matter, don't add steps.
 
 - To change a rule from a ruleset for this project, override or exclude it in
   `.rulebear/config.yaml`. Never copy it into `.rulebear/`.
+
+### Cases
+
+A case is code and the outcome that rulebear must give it. A pattern rule has test
+cases, and a judge rule has eval cases.
+
+- Use made-up code and names, so that a case shows the convention rather than one thing
+  in the project.
+- Give idiomatic code a `valid` case.
+- Give each eval case a `name` that says only the situation that it tests, unique
+  within its file. State the expected outcome once: in an eval case's
+  `expected_output`, or by the `valid` or `invalid` list that a test case is in.
+- Make each case break the rule in one way at most: the way that it tests. Rewrite
+  every other line of the case that is wrong for another reason.
