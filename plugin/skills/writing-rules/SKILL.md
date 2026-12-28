@@ -17,8 +17,9 @@ the judge, decides whether code keeps it.
 1. For a new rule, or a change to what an existing rule's convention is, choose a pattern
    rule or a judge rule as "Choosing a tool" says.
 2. Follow "Every rule".
-3. Read each reference file below when its condition is true, before you write the part of
-   the rule that it covers:
+3. Paths to reference files are relative to this skill's directory. Read each reference
+   file below when its condition is true, before you write the part of the rule that it
+   covers:
    - The rule is a pattern rule: `references/pattern-rule.md`.
    - The rule is a judge rule: `references/judge-rule.md`.
    - The rule is a judge rule, and the request limits what code may do:
