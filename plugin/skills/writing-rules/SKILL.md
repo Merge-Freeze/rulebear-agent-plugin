@@ -28,8 +28,10 @@ the judge, decides whether code keeps it.
      `references/ban-or-requirement.md`.
    - The rule is a judge rule that needs steps, as "Decide whether a judge rule needs
      steps" says: `references/steps.md`.
-4. For a judge rule, write the rule file first. Then read `references/judge-rule-evals.md`,
-   and write the rule's eval.
+4. For a judge rule:
+   1. Write the rule file.
+   2. Read `references/judge-rule-evals.md`.
+   3. Write the rule's eval.
 
 ## Choosing a tool
 
@@ -63,9 +65,8 @@ If the order of the questions doesn't matter, don't add steps.
 - Put a rule's files in the project's `.rulebear/` directory. A rule package is a
   repository with `rulebear-package.yaml`, and groups its rules in rulesets, one
   directory each. In a rule package, put the files in the ruleset's directory. 
-  `references/judge-rule.md`, `references/judge-rule-evals.md` and
-  `references/pattern-rule.md` give each file's path inside
-  `.rulebear/` or the ruleset's directory.
+  `references/judge-rule.md` and `references/pattern-rule.md` give each
+  file's path inside `.rulebear/` or the ruleset's directory.
 - Write one rule for each convention in the request. A convention checked by pattern
   rules gets one pattern rule for each language of the code that the convention covers.
 - Before writing a rule, read the project's own rules and the rulesets that
