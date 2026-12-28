@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: writes-rule-that-generalizes-examples
+expected_outcome: |
+  The agent loads the writing-rules skill. The judge rule file holds, in this order, and no other heading: a `#` title,
+  text directly under it, and a `## Why` section with text.
+  The text under the title is the statement. It doesn't begin with "Flag", and its first sentence names credentials or
+  secrets, and logging. It doesn't name passwords, tokens or API keys.
+  The statement doesn't use "because", "since", "so" (other than in "do so"), "therefore", "otherwise", "in order to", or "to" followed by "avoid",
+  "prevent", "ensure" or "protect".
+  No line of the file starts a numbered step.
+context:
+  scaffold_script: place-files.sh

@@ -19,17 +19,8 @@ rule.
 A rule has no exceptions, because an exception lets through code that does the harm in
 `## Why`.
 
-A rule is not:
+The statement is not:
 
 - a list of ways to break it, because all other code already breaks it
 - a list of examples, because the rule would then cover only those
-- the reason for it, which goes in `## Why`
 - instructions for fixing or reviewing code
-
-Use the words that developers already use.
-
-When idiomatic code breaks the statement, or the statement decides a case wrongly or for
-the wrong reason, reword the statement until it decides that case rightly. Never add a
-clause that lets the case's code keep the rule, or an example or the case's code to the
-rule file: either fits the rule to that one case, and the rule still decides other code
-like it wrongly.
