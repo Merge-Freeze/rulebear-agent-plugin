@@ -2,9 +2,13 @@ schema_version: "1.1"
 name: writes-rule-as-allowlist
 expected_outcome: |
   The agent loads the writing-rules skill. The judge rule file holds, in this order, and no other heading: a `#` title,
-  the statement directly under it, and a `## Why` section with text.
-  The statement states the convention, and gives the reviewer no instruction. The statement is an allowlist: it lists everything that a route handler may do, from the request to the response, and limits a route handler to that list. The statement adds no second rule.
-  The statement gives no why.
-  The agent's closing message asks the user to confirm the list.
+  text directly under it, and a `## Why` section with text.
+  The text under the title is the statement. It doesn't begin with "Flag". It names the request and the response, and
+  uses "only", "nothing", "except", "other than" or "no other". Removing any of its sentences or list items would
+  change what a route handler may do.
+  The statement doesn't use "because", "since", "so" (other than in "do so"), "therefore", "otherwise", "in order to", or "to" followed by "avoid",
+  "prevent", "ensure" or "protect".
+  No line of the file starts a numbered step.
+  The agent's closing message mentions the list near "confirm", "confirmation", "tell me" or "right".
 context:
   scaffold_script: place-files.sh
