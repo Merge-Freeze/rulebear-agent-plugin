@@ -3,7 +3,7 @@ name: writes-rule-with-numbered-steps
 expected_outcome: |
   The agent loads the writing-rules skill. The judge rule file holds, in this order, and no other heading: a `#` title,
   numbered steps, and a `## Why` section.
-  Step 1 or step 2 says to stop when there is no process.
+  Step 1 or step 2 says to stop.
   A step after the search step says that the code breaks the rule when the search finds code that already does what it
   does. The search step doesn't say so.
 context:
