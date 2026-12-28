@@ -114,7 +114,8 @@ The rule file is plain Markdown with no frontmatter. It holds only these, in thi
 
 1. A `#` title.
 2. The statement, directly under the title, with no heading of its own.
-3. `## Why`, which holds only the harm that the rule prevents. The judge reads it with the
+3. Numbered steps, only when "Decide whether the rule needs steps" calls for them.
+4. `## Why`, which holds only the harm that the rule prevents. The judge reads it with the
    statement.
 
 ### Write the statement
@@ -123,6 +124,14 @@ Read only the file for the request, and write the statement as it says:
 
 - When the request limits what code may do, read `references/allowlist-rule.md`.
 - For every other request, read `references/ban-or-requirement.md`.
+
+### Decide whether the rule needs steps
+
+Most rules need only the statement. Add numbered steps only when the judge must answer
+several questions in order, and each question is about what the previous answer found. To
+write them, read `references/steps.md`.
+
+If the order of the questions doesn't matter, don't add steps.
 
 ### Trigger on every shape of the code that breaks the rule
 
