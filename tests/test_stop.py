@@ -187,5 +187,5 @@ class TestScript:
 
         assert json.loads(result.stdout) == {}
         assert arguments.read_text() == (
-            f"review --format json --judge-errors-as-warnings --skip-ci-only --host {host}\n"
+            f"review --format json --judge-errors-as-warnings --host {host}\n"
         )

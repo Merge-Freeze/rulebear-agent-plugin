@@ -69,7 +69,6 @@ def run_review(host: Host) -> subprocess.CompletedProcess[str]:
             "--format",
             "json",
             "--judge-errors-as-warnings",
-            "--skip-ci-only",
             "--host",
             host.value,
         ],
