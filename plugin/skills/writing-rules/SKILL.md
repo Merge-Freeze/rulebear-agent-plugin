@@ -5,8 +5,8 @@ description: Says how to write a rulebear rule well, with its tests and evals. U
 
 # Writing rulebear rules
 
-The request decides what the rule covers. Write that rule, and use this skill for how to
-write it.
+The request gives the convention for a new rule, or the reason to change an existing one.
+Write that rule, and use this skill for how to write it.
 
 A rule states one convention for the project's code. A pattern rule is an ast-grep rule
 that matches code by its syntax. A judge rule states a convention in prose, and a model,
@@ -14,25 +14,28 @@ the judge, decides whether code keeps it.
 
 ## Workflow
 
+Follow this workflow both to write a new rule and to change an existing one.
+
 1. For a new rule, or a change to what an existing rule's convention is, choose a pattern
    rule or a judge rule as "Choosing a tool" says.
-2. For a judge rule, tell the user which kind it is, as "Kinds of judge rule" says, before
-   you read any reference file.
+2. For a judge rule, before you read any reference file:
+   1. Tell the user which kind it is. The section "Kinds of judge rule" describes each kind.
+   2. Decide whether it needs numbered steps. The section "When a judge rule needs steps"
+      says when it does.
 3. Follow "Every rule".
-4. Paths to reference files are relative to this skill's directory. Read each reference
+4. Paths to reference files are relative to this skill's base directory, not to the project. Read each reference
    file below when its condition is true, before you write the part of the rule that it
    covers:
    - The rule is a pattern rule: `references/pattern-rule.md`.
    - The rule is a judge rule: `references/judge-rule.md`.
    - The rule is an allowlist: `references/allowlist-rule.md`.
    - The rule is a ban or a requirement: `references/ban-or-requirement.md`.
-   - The rule is a judge rule that needs steps, as "Decide whether a judge rule needs
-     steps" says: `references/steps.md`.
+   - The judge rule needs numbered steps: `references/steps.md`.
 5. For a judge rule:
-   1. Write the whole rule file, and make all of its text follow this skill.
+   1. Write the whole rule file, and make all of its text follow this skill, including the parts that the request doesn't mention.
    2. Read `references/judge-rule-evals.md`.
    3. Look at the project's files to find its language, and write the rule's eval in that
-      language.
+      language. If the rule already has an eval, update it to match the changed rule.
 
 ## Choosing a tool
 
@@ -53,7 +56,7 @@ Every judge rule is exactly one of these:
   everything except certain things, write an allowlist.
 - A **requirement** says what the code must do.
 
-## Decide whether a judge rule needs steps
+## When a judge rule needs steps
 
 Most rules need only the statement. Add numbered steps only when the judge must answer
 several questions in order, and each question is about what the previous answer found.

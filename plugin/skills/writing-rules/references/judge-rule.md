@@ -8,7 +8,7 @@ The rule file is plain Markdown with no frontmatter. It holds only these, in thi
 
 1. A `#` title.
 2. The statement, directly under the title, with no heading of its own.
-3. Numbered steps, only when "Decide whether a judge rule needs steps" in `SKILL.md`
+3. Numbered steps, only when the section "When a judge rule needs steps" in `SKILL.md`
    calls for them.
 4. `## Why`.
 
