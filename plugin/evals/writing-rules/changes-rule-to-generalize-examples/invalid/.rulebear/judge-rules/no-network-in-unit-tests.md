@@ -1,10 +1,8 @@
 # No network in unit tests
 
-Flag a unit test that uses the network in a way one of the forms below names.
+Flag a unit test that does any of these:
 
-Forms:
-
-- Calling `requests` or `httpx`.
-- Opening a URL with `urllib`.
-- Connecting a socket.
-- Naming a URL that starts with `http`.
+- Calls `requests` or `httpx`.
+- Opens a URL with `urllib`.
+- Connects a socket.
+- Contains a URL that starts with `http`.

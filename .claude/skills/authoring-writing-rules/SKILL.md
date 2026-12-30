@@ -28,10 +28,8 @@ adds only what is particular to the writing-rules skill.
 - Use only the words *keeps* and *breaks* for code against a rule.
 - Say what a rule must be, in rulebear's public terms. Leave out how the judge reads a
   rule.
-- Say that a rule's readers are developers who know common development terms but may be
-  new to the project the rule is for. Say that a rule uses common words that they
-  understand on the first read, and calls each thing by the name that developers already
-  use for it.
+- Say that a rule is written for developers who don't know the project the rule is for,
+  and calls each thing by the name that developers already use for it.
 - Remove an instruction when the runs without the skill show that the agent follows the
   instruction. They show it when every grader that checks the instruction passes and the
   agent's output follows the instruction. Remove those graders, and any case that tests
