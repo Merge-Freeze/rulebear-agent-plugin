@@ -2,10 +2,10 @@
 
 Code keeps the rule or breaks it, and the statement and any steps decide which.
 
-1. Take the convention from the request, and keep what it covers.
+1. Take the convention from the request.
 2. When the request names several things of one kind, find the name that developers
-   already use for that kind. Use that name in the statement, and leave out the things
-   that the request named.
+   already use for that kind. Use that name throughout the rule, and leave out the
+   things that the request named.
 3. Write a statement that says code must never break that convention. When the rule
    requires something, write the statement in the form "… must never … without …".
 4. Check the statement and any steps against each of these, and rewrite them until they

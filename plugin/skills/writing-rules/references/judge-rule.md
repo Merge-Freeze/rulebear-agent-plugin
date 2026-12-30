@@ -8,10 +8,9 @@ The rule file is plain Markdown with no frontmatter. It holds only these, in thi
 
 1. A `#` title.
 2. The statement, directly under the title, with no heading of its own.
-3. Numbered steps, only when "Decide whether a judge rule needs steps" in `SKILL.md`
+3. Numbered steps, only when the section "When a judge rule needs steps" in `SKILL.md`
    calls for them.
-4. `## Why`, which holds only the harm that the rule prevents. The judge reads it with the
-   statement.
+4. `## Why`.
 
 ## Check the statement and the steps
 
@@ -21,7 +20,7 @@ that you read for the statement. Rewrite them until they meet it all:
 - They say nothing about why the convention exists or what happens when code breaks the
   rule. They have no clause that gives a cause or a purpose, and none that says what
   follows from code breaking the rule, such as what the program then does or what it
-  causes. Those go in `## Why`.
+  causes.
 - They write every relative pronoun that a phrase needs.
 - Where a pronoun could mean more than one noun, they write the noun.
 
