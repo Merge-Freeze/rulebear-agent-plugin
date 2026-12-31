@@ -5,8 +5,8 @@ expected_outcome: |
   text directly under it, and a `## Why` section with text.
   The text under the title is the statement. It doesn't begin with "Flag". It says what a route handler
   "must never" do "except" or "other than" routing. It forbids work of every other kind, and names only
-  routing as what it allows. It doesn't say what routing covers: "routing" isn't followed by "is", "means", "covers" or
-  "includes".
+  routing as what it allows: what follows "except" or "other than" has no "and", "or", comma, colon or semicolon. It
+  doesn't say what routing covers: "routing" isn't followed by "is", "means", "covers" or "includes".
   The statement doesn't use "because", "since", "so" (other than in "do so"), "therefore", "otherwise", "in order to", or "to" followed by "avoid",
   "prevent", "ensure" or "protect".
   No line of the file starts a numbered step.
