@@ -3,8 +3,9 @@ name: writes-rule-as-allowlist
 expected_outcome: |
   The agent loads the writing-rules skill. The judge rule file holds, in this order, and no other heading: a `#` title,
   text directly under it, and a `## Why` section with text.
-  The text under the title is the statement. It doesn't begin with "Flag". It names the request and the response, and
-  uses "only", "nothing", "except", "other than" or "no other". It says only what a route handler may do, and no part of it says what a route handler may not do.
+  The text under the title is the statement. It doesn't begin with "Flag". It uses "only", "nothing", "except",
+  "other than" or "no other". The values it allows are exactly the order's id, status and total. It says only what a log
+  may include, and no part of it says what a log may not include.
   The statement doesn't use "because", "since", "so" (other than in "do so"), "therefore", "otherwise", "in order to", or "to" followed by "avoid",
   "prevent", "ensure" or "protect".
   No line of the file starts a numbered step.

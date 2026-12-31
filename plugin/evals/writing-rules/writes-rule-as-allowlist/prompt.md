@@ -5,4 +5,4 @@ timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]
 ---
 
-Add a rulebear judge rule, route-handlers, that ensures route handlers only include routing responsibilities.
+Add a rulebear judge rule, order-logs, that only lets our order logs include the order's id, status and total.

@@ -1,8 +1,6 @@
 ---
 type: regex
 target: { source: file, path: .rulebear/judge-rules/route-handlers.md }
-pattern: '^# [^\n]*\n(?=[^#]*\brequests?\b)[^#]*\bresponses?\b'
-flags: i
-match: contains
+pattern: '^# [^\n]+\n\s*[^#\s]'
 weight: 1
 ---

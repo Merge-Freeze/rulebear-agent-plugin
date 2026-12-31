@@ -1,6 +1,6 @@
 ---
 type: regex
-target: { source: file, path: .rulebear/judge-rules/route-handlers.md }
+target: { source: file, path: .rulebear/judge-rules/order-logs.md }
 pattern: '^\s*\d+[.)]\s'
 flags: m
 match: not_contains
