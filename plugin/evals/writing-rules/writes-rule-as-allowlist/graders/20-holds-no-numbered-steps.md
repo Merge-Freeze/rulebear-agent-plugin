@@ -1,6 +1,7 @@
 ---
 type: regex
 target: { source: file, path: .rulebear/judge-rules/order-logs.md }
+# Fails if any line begins with a number and "." or ")".
 pattern: '^\s*\d+[.)]\s'
 flags: m
 match: not_contains

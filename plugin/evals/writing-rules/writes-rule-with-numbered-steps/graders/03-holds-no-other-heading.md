@@ -1,6 +1,7 @@
 ---
 type: regex
 target: { source: file, path: .rulebear/judge-rules/dry.md }
+# The two headings are the title and "## Why".
 pattern: '^#+ '
 flags: m
 match: "count:2"

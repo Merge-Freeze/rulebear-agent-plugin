@@ -1,7 +1,8 @@
 ---
 type: regex
 target: { source: file, path: .rulebear/judge-rules/dry.md }
-pattern: '\n\s*1[.)]\s(?:(?!\n## Why)[\s\S])*?\bstop\b(?:(?!\n## Why)[\s\S])*?\n\s*\d+[.)]\s'
+# "Stop" comes after step 1 begins, and another step comes after it, all before the next heading.
+pattern: '\n\s*1[.)]\s[^#]*\bstop\b[^#]*\n\s*\d+[.)]\s'
 flags: i
 match: contains
 weight: 1
