@@ -51,10 +51,9 @@ keeps or breaks the rule, not by the words of the request.
 Every judge rule is exactly one of these:
 
 - An **allowlist** is a finite list of values. The request or the project's files give
-  every allowed value, and code that uses any other value breaks the rule. A limit that
-  only describes what it allows is not an allowlist. Write a ban for it.
-- A **ban** says what the code must not do, which can be everything outside what the
-  request describes.
+  every allowed value, and code that uses any other value breaks the rule. When you can't
+  write out every allowed value from them, write a ban instead.
+- A **ban** says what the code must not do.
 - A **requirement** says what the code must do.
 
 ## When a judge rule needs steps

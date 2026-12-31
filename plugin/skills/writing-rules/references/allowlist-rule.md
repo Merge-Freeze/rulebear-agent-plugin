@@ -7,12 +7,7 @@ bulleted list, one value in each bullet, and nothing about what the code may not
 After writing the rule's files, ask the user to confirm the list.
 
 Copy every allowed value from the request or the project's files. Never add a value, merge
-values or replace them with a more general term. If you can't write out every allowed
-value, the rule is not an allowlist: choose its kind again as "Kinds of judge rule" in
-`SKILL.md` says.
-
-Code that uses only the listed values keeps the rule. All other code that it covers breaks
-the rule.
+values or replace them with a more general term.
 
 A rule has no exceptions, because an exception lets through code that does the harm in
 `## Why`.

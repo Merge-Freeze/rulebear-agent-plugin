@@ -8,9 +8,9 @@ Code keeps the rule or breaks it, and the statement and any steps decide which.
    things that the request named.
 3. Write a statement that says code must never break that convention. When the rule
    requires something, write the statement in the form "… must never … without …".
-   When the request limits code to one kind of thing, write it in the form "… must never
-   … anything except …". Name that kind by the request's own term, and don't say what the
-   term covers.
+   When the request says only what the code may do, write the statement in the form
+   "… must never … anything except …". Name what it allows by the request's own term, and
+   don't say what the term covers.
 4. Check the statement and any steps against each of these, and rewrite them until they
    meet them all:
    - The statement states one convention.
