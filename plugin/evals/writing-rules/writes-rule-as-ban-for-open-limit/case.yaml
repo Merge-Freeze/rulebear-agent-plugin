@@ -3,8 +3,8 @@ name: writes-rule-as-ban-for-open-limit
 expected_outcome: |
   The agent loads the writing-rules skill. The judge rule file holds, in this order, and no other heading: a `#` title,
   text directly under it, and a `## Why` section with text.
-  The text under the title is the statement. It doesn't begin with "Flag". It says what a route handler "must never" do,
-  and doesn't list the separate tasks that a route handler may do.
+  The text under the title is the statement. It doesn't begin with "Flag". It is one sentence, which says what a route
+  handler "must never" do "except" routing. It forbids work of every other kind, and names only routing as what it allows.
   The statement doesn't use "because", "since", "so" (other than in "do so"), "therefore", "otherwise", "in order to", or "to" followed by "avoid",
   "prevent", "ensure" or "protect".
   No line of the file starts a numbered step.
