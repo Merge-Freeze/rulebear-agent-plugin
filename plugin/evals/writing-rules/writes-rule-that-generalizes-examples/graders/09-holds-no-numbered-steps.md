@@ -1,9 +1,8 @@
 ---
 type: regex
-target: { source: file, path: .rulebear/judge-rules/route-handlers.md }
+target: { source: file, path: .rulebear/judge-rules/no-credentials-in-logs.md }
 # Fails if any line begins with a number and "." or ")".
-pattern: '^\s*\d+[.)]\s'
-flags: m
+pattern: '\n\s*\d+[.)]\s'
 match: not_contains
 weight: 1
 ---

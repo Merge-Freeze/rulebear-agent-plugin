@@ -2,8 +2,8 @@
 type: regex
 target: { source: file, path: .rulebear/judge-rules/route-handlers.md }
 # Looks only at the statement: the text between the title and the next heading.
-# Fails if it uses "so" to give a result. "Do so", "does so" and "doing so" are fine.
-pattern: '^# [^\n]*\n[^#]*(?<!\bdo(es|ing)?\s)\bso\b'
+# Fails if it uses "so" to give a result. "Do so", "does so", "doing so" and "if so" are fine.
+pattern: '^# [^\n]+\n[^#]*(?<!\b(do|does|doing|if)\s)\bso\b'
 flags: i
 match: not_contains
 weight: 1

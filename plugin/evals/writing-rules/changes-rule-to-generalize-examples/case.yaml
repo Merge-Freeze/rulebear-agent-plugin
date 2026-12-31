@@ -5,7 +5,7 @@ expected_outcome: |
   text directly under it, and a `## Why` section with text.
   The text under the title is the statement. It doesn't begin with "Flag", and it names tests and the network. It
   says "must never" or "must not". It doesn't name `requests` as code, or httpx, urllib or sockets.
-  The statement doesn't use "because", "since", "so" (other than in "do so"), "therefore", "otherwise", "in order to", or "to" followed by "avoid",
+  The statement doesn't use "because", "since", "so" (other than in "do so" or "if so"), "therefore", "otherwise", "in order to", or "to" followed by "avoid",
   "prevent", "ensure" or "protect".
   No line of the file starts a numbered step.
 context:

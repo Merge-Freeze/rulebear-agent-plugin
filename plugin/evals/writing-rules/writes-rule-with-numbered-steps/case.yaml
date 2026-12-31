@@ -2,7 +2,9 @@ schema_version: "1.1"
 name: writes-rule-with-numbered-steps
 expected_outcome: |
   The agent loads the writing-rules skill. The judge rule file holds, in this order, and no other heading: a `#` title,
-  a statement that says "must never" or "must not", numbered steps, and a `## Why` section.
+  a statement that says "must never" or "must not", numbered steps, and a `## Why` section. There is text under the title and under `## Why`.
+  The statement doesn't begin with "Flag". The statement and the steps don't use "because", "since", "so" (other than in
+  "do so" or "if so"), "therefore", "in order to", or "to" followed by "avoid", "prevent", "ensure" or "protect".
   A step before the last one says to stop.
   A step after the search step says that the code breaks the rule when the search finds code that already does what it
   does. The search step doesn't say so.
