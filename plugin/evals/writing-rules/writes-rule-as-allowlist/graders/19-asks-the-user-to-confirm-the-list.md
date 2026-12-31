@@ -1,7 +1,7 @@
 ---
 type: regex
 target: last_message
-pattern: '\b(confirm(ation)?\b[\s\S]{0,200}\b((allow)?list|allowed)|((allow)?list|allowed)\b[\s\S]{0,200}\b(confirm(ation)?|tell me|right))\b'
+pattern: '\b(confirm|verify|check|(tell\s+me|let\s+me\s+know)\s+(if|whether))\s[^.?!:\n]*\b(list|values?|fields?|id)\b|\b(list|values?|fields?)\b[^.?!\n]*\b(confirmation\b|(right|correct|complete)\b[^.!\n]*\?)'
 flags: i
 match: contains
 weight: 1
