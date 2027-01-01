@@ -5,7 +5,7 @@ The rule eval tests that the judge decides code the way the rule intends. Write 
 
 ```yaml
 cases:
-  - name: <the situation that only this case tests, in the rule's terms>
+  - name: <the situation that only this case tests, in the rule's terms and not the code's>
     inputs:
       file: <the path of the code's file>
       after: |
@@ -25,6 +25,14 @@ A rule eval has a few cases for each language that the convention covers:
 
 - an `invalid` case for each different reason that code breaks the rule;
 - a `valid` case for each different reason that code clearly keeps the rule.
+
+Code that does what the rule forbids without showing it breaks the rule for a different
+reason from code that shows it. Code that does a different kind of what the rule forbids,
+or does it in different syntax or in a different place, breaks the rule for the same
+reason.
+
+Two valid cases are different only if each is missing a different part of what the rule
+forbids.
 
 When code breaks or keeps the rule for the same reason as the code in another case, don't
 write a case for it, however different the code looks. Compare the finished cases that
