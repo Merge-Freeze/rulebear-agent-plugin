@@ -5,7 +5,7 @@ The rule eval tests that the judge decides code the way the rule intends. Write 
 
 ```yaml
 cases:
-  - name: <the situation that only this case tests, in the rule's terms and not the code's>
+  - name: <the situation that only this case tests>
     inputs:
       file: <the path of the code's file>
       after: |
