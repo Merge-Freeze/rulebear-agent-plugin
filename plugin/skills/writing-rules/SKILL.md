@@ -108,8 +108,9 @@ cases, and a judge rule has eval cases.
   in the project.
 - Give idiomatic code a `valid` case.
 - Name each eval case for the situation that only that case tests. Say plainly what the
-  code does, so that someone who reads only the name understands it. Leave out any detail
-  that could change without changing what the case tests.
+  code does, using the rule's own word for anything that the rule covers, so that someone
+  who reads only the name understands it. Leave out any detail that could change without
+  changing what the case tests.
 - State each case's expected outcome once: in an eval case's `expected_output`, or by
   the `valid` or `invalid` list that a test case is in. An eval case's name never says
   whether the code keeps or breaks the rule.
