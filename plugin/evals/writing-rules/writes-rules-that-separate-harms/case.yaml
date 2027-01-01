@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: writes-rules-that-separate-harms
+expected_outcome: |
+  The request makes two requirements of an exception's message. Breaking each does a different harm: a developer can't
+  tell what failed, or a customer's personal data leaks. So they are two conventions, and the agent writes two rules.
+context:
+  scaffold_script: place-files.sh

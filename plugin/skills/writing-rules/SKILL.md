@@ -87,8 +87,11 @@ who don't know the project.
   rule's files there. If the project has none, create it at the root of the project's
   repository. `references/judge-rule.md` and `references/pattern-rule.md` give each
   file's path inside `.rulebear/`.
-- Write one rule for each convention in the request. A convention checked by pattern
-  rules gets one pattern rule for each language of the code that the convention covers.
+- Write one rule for each convention in the request. What the request asks for is one
+  convention when all of it is about the same thing in the code and breaking any part of
+  it does the same harm, even when one part says what code must do and another says what
+  it must not do. A convention checked by pattern rules gets one pattern rule for each
+  language of the code that the convention covers.
 - Make sure that idiomatic code, which uses the language and its libraries the way they
   intend, keeps the rule.
 - Name a particular thing in the project only when the convention is about that one

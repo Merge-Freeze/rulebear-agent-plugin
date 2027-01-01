@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: writes-rule-that-combines-requirements
+expected_outcome: |
+  The request makes three requirements of an exception's message. A message that breaks any of them does the same harm: a
+  developer can't tell from it what failed. So they are one convention, and the agent writes one rule.
+context:
+  scaffold_script: place-files.sh
