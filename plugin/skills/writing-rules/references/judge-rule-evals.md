@@ -33,8 +33,8 @@ rule for different reasons. Code that does a different kind of what the rule for
 or does it in different syntax or in a different place, breaks the rule for the same
 reason.
 
-Two valid cases are different only if each is missing a different part of what the rule
-forbids.
+Two valid cases keep the rule for different reasons only if the smallest change that would
+make each one break it is of a different kind.
 
 When code breaks or keeps the rule for the same reason as the code in another case in the
 same language, don't write a case for it, however different the code looks. Compare the
