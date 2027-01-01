@@ -5,7 +5,7 @@
 - The rule, `pattern-rules/<id>.yml`. A pattern rule matches one language: when the code
   that the convention covers is in several languages, write one pattern rule for each of
   those languages, each with its own id.
-- The tests, `pattern-rule-tests/<id>-test.yml`. Never put them under `pattern-rules/`: every YAML file
+- The tests, `pattern-tests/<id>-test.yml`. Never put them under `pattern-rules/`: every YAML file
   there loads as a rule.
 
 ## Write the rule
