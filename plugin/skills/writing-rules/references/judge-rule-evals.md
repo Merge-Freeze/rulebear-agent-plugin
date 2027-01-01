@@ -23,9 +23,12 @@ Leave out `unchanged` when the case needs no other file.
 
 A rule eval has a few cases for each language that the convention covers:
 
-- an `invalid` case for each different way that code breaks the rule;
-- a `valid` case for each different situation in which code still clearly keeps the
-  rule.
+- an `invalid` case for each different reason that code breaks the rule;
+- a `valid` case for each different reason that code clearly keeps the rule.
+
+When code breaks or keeps the rule for the same reason as the code in another case, don't
+write a case for it, however different the code looks. Compare the finished cases that
+have the same outcome, and remove each one that tests nothing that another doesn't.
 
 An `invalid` case breaks the rule beyond argument, and a `valid` case obviously keeps
 it. A reader of the case alone sees why its code breaks or keeps the rule. Give each case
