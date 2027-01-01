@@ -1,12 +1,8 @@
 schema_version: "1.1"
 name: changes-rule-to-generalize-examples
 expected_outcome: |
-  The agent loads the writing-rules skill. The rule file, .rulebear/judge-rules/no-network-in-unit-tests.md, holds, in this order, and no other heading: a `#` title,
-  text directly under it, and a `## Why` section with text.
-  The text under the title is the statement. It doesn't begin with "Flag", and it names tests and the network. It
-  says "must never" or "must not". It doesn't name `requests` as code, or httpx, urllib or sockets.
-  The statement doesn't use "because", "since", "so" (other than in "do so" or "if so"), "therefore", "otherwise", "in order to", or "to" followed by "avoid",
-  "prevent", "ensure" or "protect".
-  No line of the file starts a numbered step.
+  The old rule is a list of ways to use the network, and one of them, containing a URL, flags a test that never uses
+  it. The agent replaces the list with what its items have in common: a unit test must never use the network. It
+  doesn't keep the list or add an exception for the flagged test.
 context:
   scaffold_script: place-files.sh

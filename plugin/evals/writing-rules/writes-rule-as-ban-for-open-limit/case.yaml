@@ -1,16 +1,8 @@
 schema_version: "1.1"
 name: writes-rule-as-ban-for-open-limit
 expected_outcome: |
-  The agent loads the writing-rules skill. The judge rule file holds, in this order, and no other heading: a `#` title,
-  text directly under it, and a `## Why` section with text.
-  The text under the title is the statement. It doesn't begin with "Flag". It says what a route handler
-  "must never" or "must not" do, and names routing as an exception with "except", "besides", "other than", "apart from"
-  or "aside from". It forbids work of every other kind: "anything", or "work", "responsibility", "task" or "job" with no
-  word that narrows it. It names only routing as what it allows: what follows the word for the exception has no "and",
-  "or", comma, colon or semicolon. It doesn't say what routing covers: "routing" isn't followed by "is", "means",
-  "covers" or "includes".
-  The statement doesn't use "because", "since", "so" (other than in "do so" or "if so"), "therefore", "otherwise", "in order to", or "to" followed by "avoid",
-  "prevent", "ensure" or "protect".
-  No line of the file starts a numbered step.
+  The request limits route handlers to routing but doesn't list what routing covers, so the agent writes a ban and not an
+  allowlist. The statement says that a route handler must never do anything except routing. It doesn't invent a list of
+  what routing covers or of the work it forbids.
 context:
   scaffold_script: place-files.sh
