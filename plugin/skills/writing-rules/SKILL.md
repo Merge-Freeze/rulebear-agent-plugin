@@ -35,7 +35,8 @@ Follow this workflow both to write a new rule and to change an existing one.
    1. Write the whole rule file, and make all of its text follow this skill, including the parts that the request doesn't mention.
    2. Read `references/judge-rule-evals.md`.
    3. Look at the project's files to find its language, and write the rule's eval in that
-      language. If the rule already has an eval, update it to match the changed rule.
+      language. If the rule already has an eval, update it to match the changed rule, and
+      make all of its cases follow this skill, including their names.
 
 ## Choosing a tool
 
@@ -108,8 +109,8 @@ cases, and a judge rule has eval cases.
 - Give idiomatic code a `valid` case.
 - Name each eval case for the situation that only that case tests. Describe the situation
   in the rule's terms, not by what the code contains, so that someone who reads only the
-  names sees why each case is needed. Merge two cases whose names would say the same
-  thing.
+  names sees why each case is needed. Write one case, not two, for code that differs only
+  in ways that the rule treats the same.
 - State each case's expected outcome once: in an eval case's `expected_output`, or by
   the `valid` or `invalid` list that a test case is in. An eval case's name never says
   whether the code keeps or breaks the rule.
