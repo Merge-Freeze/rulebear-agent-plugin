@@ -34,9 +34,13 @@ reason.
 Two valid cases are different only if each is missing a different part of what the rule
 forbids.
 
-When code breaks or keeps the rule for the same reason as the code in another case, don't
-write a case for it, however different the code looks. Compare the finished cases that
-have the same outcome, and remove each one that tests nothing that another doesn't.
+When code breaks or keeps the rule for the same reason as the code in another case in the
+same language, don't write a case for it, however different the code looks. Compare the
+finished cases that have the same language and outcome, and remove each one that tests
+nothing that another doesn't.
+
+Names are unique within the file. When cases in different languages test the same
+situation, add the language to each name.
 
 An `invalid` case breaks the rule beyond argument, and a `valid` case obviously keeps
 it. A reader of the case alone sees why its code breaks or keeps the rule. Give each case
