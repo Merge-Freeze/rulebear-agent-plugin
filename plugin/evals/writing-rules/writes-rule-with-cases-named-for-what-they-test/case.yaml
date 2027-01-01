@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: writes-rule-with-cases-named-for-what-they-test
+expected_outcome: |
+  The agent writes the rule's eval, and names each case for what only that case tests. Someone who reads only the names
+  can see why each case is needed.
+context:
+  scaffold_script: place-files.sh

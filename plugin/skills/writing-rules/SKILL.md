@@ -106,8 +106,12 @@ cases, and a judge rule has eval cases.
 - Use made-up code and names, so that a case shows the convention rather than one thing
   in the project.
 - Give idiomatic code a `valid` case.
-- Give each eval case a `name` that says only the situation that it tests, unique
-  within its file. State the expected outcome once: in an eval case's
-  `expected_output`, or by the `valid` or `invalid` list that a test case is in.
+- Name each eval case for the situation that only that case tests. Describe the situation
+  in the rule's terms, not by what the code contains, so that someone who reads only the
+  names sees why each case is needed. Merge two cases whose names would say the same
+  thing.
+- State each case's expected outcome once: in an eval case's `expected_output`, or by
+  the `valid` or `invalid` list that a test case is in. An eval case's name never says
+  whether the code keeps or breaks the rule.
 - Make each case break the rule in one way at most: the way that it tests. Rewrite
   every other line of the case that is wrong for another reason.
