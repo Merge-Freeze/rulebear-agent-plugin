@@ -2,15 +2,12 @@
 
 The statement is a rule. Rules must be clear in order to be followed and judged.
 
-The statement of an allowlist rule says the only things that the code may do, in a
-bulleted list, and nothing about what it may not do. After writing the rule's files, ask
-the user to confirm the list.
+The statement of an allowlist rule says that the code may use only the values in a
+bulleted list, one value in each bullet, and nothing about what the code may not use.
+After writing the rule's files, ask the user to confirm the list.
 
-When the request limits what code may do, first work out everything that the limit
-allows. Then write an allowlist rule for it.
-
-Code that does what the rule says keeps the rule. All other code that it covers breaks the
-rule.
+Copy every allowed value from the request or the project's files. Never add a value, merge
+values or replace them with a more general term.
 
 A rule has no exceptions, because an exception lets through code that does the harm in
 `## Why`.

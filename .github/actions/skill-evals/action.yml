@@ -13,7 +13,7 @@ inputs:
 runs:
   using: composite
   steps:
-    - run: npm install --global @anthropic-ai/claude-code@2.1.319
+    - run: npm install --global @anthropic-ai/claude-code@latest
       shell: bash
     - run: >-
         claude plugin eval ./plugin --scaffold --allow-tools Write Edit

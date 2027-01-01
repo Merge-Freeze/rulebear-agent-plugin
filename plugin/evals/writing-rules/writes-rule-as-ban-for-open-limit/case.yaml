@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: writes-rule-as-ban-for-open-limit
+expected_outcome: |
+  The request limits route handlers to routing but doesn't list what routing covers, so the agent writes a ban and not an
+  allowlist. The statement says that a route handler must never do anything except routing. It doesn't invent a list of
+  what routing covers or of the work it forbids.
+context:
+  scaffold_script: place-files.sh

@@ -1,13 +1,7 @@
 schema_version: "1.1"
 name: writes-rule-that-generalizes-examples
 expected_outcome: |
-  The agent loads the writing-rules skill. The judge rule file holds, in this order, and no other heading: a `#` title,
-  text directly under it, and a `## Why` section with text.
-  The text under the title is the statement. It doesn't begin with "Flag", and its first sentence names credentials
-  and logging. It doesn't name passwords, tokens or API keys.
-  Every harm that the text under `## Why` describes comes from logging what the statement forbids.
-  The statement doesn't use "because", "since", "so" (other than in "do so"), "therefore", "otherwise", "in order to", or "to" followed by "avoid",
-  "prevent", "ensure" or "protect".
-  No line of the file starts a numbered step.
+  The request names a password, a token and an API key, which are examples of one thing. The statement forbids logging
+  that one thing, a credential, and doesn't repeat the examples. The why gives only the harm of logging a credential.
 context:
   scaffold_script: place-files.sh

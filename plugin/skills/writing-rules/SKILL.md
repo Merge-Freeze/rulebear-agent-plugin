@@ -50,10 +50,10 @@ keeps or breaks the rule, not by the words of the request.
 
 Every judge rule is exactly one of these:
 
-- An **allowlist** says the only things that the code may do. A request that limits code
-  to certain things needs one, even when it doesn't list them.
-- A **ban** names a particular thing that the code must not do. When a request forbids
-  everything except certain things, write an allowlist.
+- An **allowlist** is a finite list of values. The request or the project's files give
+  every allowed value, and code that uses any other value breaks the rule. When you can't
+  write out every allowed value from them, write a ban instead.
+- A **ban** says what the code must not do.
 - A **requirement** says what the code must do.
 
 ## When a judge rule needs steps
@@ -71,7 +71,8 @@ These apply to every part of a rule, including its title and its why. Write for 
 who don't know the project.
 
 - Name each thing by the term that covers all of it. Never list its parts or give
-  examples, because the rule is then applied only to what it names.
+  examples, because the rule is then applied only to what it names. Only an allowlist
+  names each of its values.
 - Call each thing by the name that developers already use for it. A description, a made-up
   phrase or a clever word in place of that name makes the reader work out what you mean.
 - Define a term only when the rule or the project gives it a meaning of its own.
