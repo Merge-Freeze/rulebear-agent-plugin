@@ -89,10 +89,6 @@ who don't know the project.
   file's path inside `.rulebear/`.
 - Write one rule for each convention in the request. A convention checked by pattern
   rules gets one pattern rule for each language of the code that the convention covers.
-- Before writing a rule, read the project's own rules and the rulesets that
-  `.rulebear/config.yaml` opts into.
-- When another rule requires code that breaks the new rule, or the same code would break
-  both rules, tell the user which rules conflict and on what code.
 - Make sure that idiomatic code, which uses the language and its libraries the way they
   intend, keeps the rule.
 - Name a particular thing in the project only when the convention is about that one
@@ -101,9 +97,6 @@ who don't know the project.
   does when it breaks the rule. The why covers only what the rule forbids.
 
 ## After the rule is written
-
-- To change a rule from a ruleset for this project, override or exclude it in
-  `.rulebear/config.yaml`. Never copy it into `.rulebear/`.
 
 ### Cases
 
