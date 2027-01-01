@@ -6,7 +6,7 @@ target: { source: file, path: .rulebear/judge-rules/route-handlers.md }
 # - "anything", or "anything else"
 # - "any work", "a responsibility" and the like, with no word that narrows it, such as "any database work"
 # The last group is the exception: "except", "besides", "other than", "apart from" or "aside from".
-pattern: '^# [^\n]+\n[^#]*\b(anything|else|(any|an?|do|on|have|other)\s+(work|responsibilit\w+|tasks?|jobs?))\s+(except|besides|other\s+than|apart|aside)\b'
+pattern: '^# [^\n]+\n[^#]*\b(anything|else|(any|an?|do|on|have|other)\s+(work|responsibilit\w+|tasks?|jobs?))\s+(except|besides|other\s+than|(apart|aside)\s+from)\b'
 flags: i
 match: contains
 weight: 1

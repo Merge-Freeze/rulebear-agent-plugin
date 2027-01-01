@@ -6,7 +6,7 @@ expected_outcome: |
   The text under the title is the statement. It doesn't begin with "Flag". It uses "only", "nothing", "except",
   "besides", "other than", "no other", "apart from" or "aside from". The values it allows are exactly the order's id,
   status and total. It names nothing that a log may not include: it doesn't use "not", "never", "cannot", a contraction
-  of "not", or "no" without "other", "except", "besides", "apart" or "aside" after it.
+  of "not", or "no" without "other", "except", "besides", "apart from" or "aside from" after it.
   The statement doesn't use "because", "since", "so" (other than in "do so" or "if so"), "therefore", "otherwise", "in order to", or "to" followed by "avoid",
   "prevent", "ensure" or "protect".
   No line of the file starts a numbered step.
