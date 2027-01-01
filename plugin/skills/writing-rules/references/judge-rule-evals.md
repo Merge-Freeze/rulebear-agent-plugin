@@ -26,6 +26,8 @@ A rule eval has a few cases for each language that the convention covers:
 - an `invalid` case for each different reason that code breaks the rule;
 - a `valid` case for each different reason that code clearly keeps the rule.
 
+That reason is the situation that the case tests.
+
 Code that does what the rule forbids without showing it breaks the rule for a different
 reason from code that shows it. Code that does a different kind of what the rule forbids,
 or does it in different syntax or in a different place, breaks the rule for the same
