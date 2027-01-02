@@ -28,10 +28,10 @@ A rule eval has a few cases for each language that the convention covers:
 
 That reason is the situation that the case tests.
 
-Code that names what breaks the rule and code that breaks it without naming it break the
-rule for different reasons. Code that does a different kind of what the rule forbids,
-or does it in different syntax or in a different place, breaks the rule for the same
-reason.
+Code that plainly breaks the rule and code that breaks it in a way that a reader could
+miss break the rule for different reasons. Code that does a different kind of what the
+rule forbids, or does it in different syntax or in a different place, breaks the rule for
+the same reason.
 
 Two valid cases keep the rule for different reasons only if the smallest change that would
 make each one break it is of a different kind.
