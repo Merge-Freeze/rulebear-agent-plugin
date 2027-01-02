@@ -68,8 +68,8 @@ If the order of the questions doesn't matter, don't add steps.
 
 ### Principles
 
-These apply to every part of a rule, including its title and its why. Write for developers
-who don't know the project.
+These apply to every part of a rule, including its title and its why, and to the names of
+its cases. Write for developers who don't know the project.
 
 - Name each thing by the term that covers all of it. Never list its parts or give
   examples, because the rule is then applied only to what it names. Only an allowlist
