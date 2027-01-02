@@ -39,8 +39,9 @@ tests or rule evals pass.
   instruction, remove the grader and leave the instruction out.
 - Give each case graders for the mistake that its prompt tempts the agent to make. Find
   that mistake in the outputs of past runs.
-- Use the same grader in every case only when it is a `regex` or `tool_used` grader and
-  every rule must pass it.
+- Use the same grader in every case when it checks something that the skill asks of every
+  rule. Keep each case's own graders beside it, because a shared grader can't show whether
+  the agent followed the instruction that only that case tests.
 - Check structure with a `regex` grader, whose pattern is short enough to verify at a
   glance. Split a structure that needs a longer pattern into several `regex` graders, each
   checking one part of it.

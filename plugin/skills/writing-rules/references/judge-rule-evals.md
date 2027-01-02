@@ -5,7 +5,7 @@ The rule eval tests that the judge decides code the way the rule intends. Write 
 
 ```yaml
 cases:
-  - name: <the situation that the case tests>
+  - name: <the situation that only this case tests>
     inputs:
       file: <the path of the code's file>
       after: |
@@ -23,9 +23,26 @@ Leave out `unchanged` when the case needs no other file.
 
 A rule eval has a few cases for each language that the convention covers:
 
-- an `invalid` case for each different way that code breaks the rule;
-- a `valid` case for each different situation in which code still clearly keeps the
-  rule.
+- an `invalid` case for each different reason that code breaks the rule;
+- a `valid` case for each different reason that code clearly keeps the rule.
+
+That reason is the situation that the case tests.
+
+Code that plainly breaks the rule and code that breaks it in a way that a reader could
+miss break the rule for different reasons. Code that does a different kind of what the
+rule forbids, or does it in different syntax or in a different place, breaks the rule for
+the same reason.
+
+Two valid cases keep the rule for different reasons only if the smallest change that would
+make each one break it is of a different kind.
+
+When code breaks or keeps the rule for the same reason as the code in another case in the
+same language, don't write a case for it, however different the code looks. Compare the
+finished cases that have the same language and outcome, and remove each one that tests
+nothing that another doesn't.
+
+Names are unique within the file. When cases in different languages test the same
+situation, add the language to each name.
 
 An `invalid` case breaks the rule beyond argument, and a `valid` case obviously keeps
 it. A reader of the case alone sees why its code breaks or keeps the rule. Give each case
